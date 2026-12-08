@@ -1,40 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
-<link rel="stylesheet" href="mysite.css" type="text/css" />
-<style>
-  /* Layout without a table: the menu beside the content, or above it on
-     narrow screens and at high zoom (WCAG 1.4.10 reflow). */
-  body { padding: 8px; }  /* top padding too: a title at the very top fails axe's contrast check */
-  .layout { display: flex; align-items: flex-start; gap: 0.5em; }
-  .layout > nav { flex: 0 0 auto; }
-  .layout > main { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-  pre { white-space: pre-wrap; }
-  @media (max-width: 40em) {
-    .layout { flex-direction: column; align-items: stretch; }
-    .layout > nav { white-space: normal; }
-    .layout > main { padding-left: 0; padding-right: 0; }
-  }
-  /* Links differ from text by more than colour (WCAG 1.4.1). */
-  main a, main a > tt { text-decoration: underline; }
-  a:hover { border-bottom: none; text-decoration-thickness: 2px; }
-  /* Visible keyboard focus (WCAG 2.4.7). */
-  a:focus-visible { outline: 2px solid #7E0A1B; outline-offset: 2px; }
-  /* Skip link, visible only when focused (WCAG 2.4.1). */
-  .skip-link { position: absolute; left: -9999px; }
-  .skip-link:focus { position: static; display: inline-block; padding: 0.3em; }
-  /* Contrast of at least 4.5:1 for text (WCAG 1.4.3). */
-  div.blocktitle { color: #7E0A1B; }
-  div#footer, div#footer a { color: #595959; }
-</style>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="jemdoc.css" type="text/css" />
 <title>Contraction Theory for Dynamical Systems</title>
 </head>
 <body>
-<a class="skip-link" href="#layout-content">Skip to main content</a>
-<main id="layout-content">
+<div id="layout-content">
 <div id="toptitle">
 <h1>Contraction Theory for Dynamical Systems</h1>
 </div>
@@ -67,18 +41,6 @@ interconnected systems, gradient systems, Lur'e systems, and recurrent
 neural networks, and (iv) semicontracting systems and stochastic systems.
 More than 200 exercises illustrate the theory on examples and extend it in
 several theoretical directions.
-</p>
-<h2>Formal verification in Lean</h2>
-<p>The definitions, the statements, and the proofs of the results of Chapters
-1 to 4, and of the Perron-Frobenius theory of Appendix A, are formalized in
-the Lean 4 proof assistant, on top of the Mathlib library, and are checked
-by its kernel.  This formalization is the work of Anand Gokhale.  It is
-part of the open library
-<a href="https://github.com/AnandGokhale/LeanForControl">LeanForControl</a>.  For each
-chapter, a map in the repository records which Lean declaration corresponds
-to which statement of the book and where the two differ.  The formalization
-of the remaining chapters is in progress, with the whole book as the goal,
-and the repository reports its current state.
 </p>
 <h2>Book versions and purchase/download information</h2>
 <p>The preprint of the second edition is available in the following versions:
@@ -123,6 +85,18 @@ Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)</a>:  <a href="C
   url =       {https://fbullo.github.io/ctds},
 }
 </pre></div></div>
+<h2>Formal verification in Lean, by <a href="https://anandgokhale.github.io">Anand Gokhale</a></h2>
+<p>The definitions, the statements, and the proofs of the results of Chapters
+1 to 4, and of the Perron-Frobenius theory of Appendix A, are formalized in
+the Lean 4 proof assistant, on top of the Mathlib library, and are checked
+by its kernel.  This formalization is the work of
+<a href="https://anandgokhale.github.io">Anand Gokhale</a>.  It is part of the open library
+<a href="https://github.com/AnandGokhale/LeanForControl">LeanForControl</a>.  For each
+chapter, a map in the repository records which Lean declaration corresponds
+to which statement of the book and where the two differ.  The formalization
+of the remaining chapters is in progress, with the whole book as the goal,
+and the repository reports its current state.
+</p>
 <h2>Tutorial slides and Youtube lectures</h2>
 <ul>
 <li><p>Tutorial slides: <a href="https://fbullo.github.io/talks/ContractionTheory-Tutorial-FB.pdf">(PDF)</a>
@@ -220,9 +194,9 @@ uses. Please email  bullo at ucsb.edu
 </p>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-08 09:30:31 PST, by <a href="https://github.com/wsshin/jemdoc_mathjax">jemdoc+MathJax</a>.
+Page generated 2026-12-08 14:34:18 PST, by <a href="https://github.com/wsshin/jemdoc_mathjax" target="blank">jemdoc+MathJax</a>.
 </div>
 </div>
-</main>
+</div>
 </body>
 </html>
