@@ -46,63 +46,59 @@ Center for Control, Dynamical-Systems, and Computation<br />
 University of California, Santa Barbara<br />
 bullo at ucsb.edu
 </p>
-<p>Edition 1.3, Jan 1, 2026<br />
-293 pages and 113 exercises<br />
-Kindle Direct Publishing<br />
-ISBN  979-8836646806
-</p>
-<p>(Work is in progress towards a version 2.0 in January 2027)
+<p><b>Edition 2, preprint of Dec 8, 2026</b><br />
+about 640 pages and 206 exercises<br />
+to appear in January 2027, Kindle Direct Publishing<br />
+<a href="revisions.html">Editions and revision notes</a>
 </p>
 </td></tr></table>
 <h2>Abstract</h2>
-<p>These lecture notes provide a mathematical introduction to contraction
-theory for dynamical systems. Special emphasis is given to continuous-time
-differential equations arising in the study of network multi-agent systems,
-monotone dynamics, and semi-contracting systems.
+<p>This book provides a mathematical introduction to contraction theory for
+dynamical systems, in continuous and in discrete time.  The theory is
+developed at three grades of strength, nonexpansivity, strict
+contractivity, and strong contractivity, over finite-dimensional vector
+spaces endowed with Euclidean and non-Euclidean norms.
 </p>
-<p>These notes cover (i) the manifold properties of the induced norms and
-logarithmic norms of matrices, (ii) contracting dynamics over
-finite-dimensional vector spaces endowed with Euclidean and non-Euclidean
-norms, (iii) weakly-contracting dynamics and monotone dynamics, and (iv)
-semicontracting, perpendicularly and partially contracting
-systems. Numerous examples are presented in some detail, including Hopfield
-neural networks, systems in Lure&rsquo; form, interconnected contracting systems,
-gradient and primal dual flows of convex functions, Lotka-Volterra
-population dynamics, Daganzo traffic models, averaging flows, and
-diffusively-coupled synchronizing systems.
+<p>The book covers (i) fixed point theory, a primer on nonlinear systems
+theory, and the induced norms and logarithmic norms of matrices, (ii)
+Lipschitz maps and the properties of strongly contracting and of
+nonexpansive systems, (iii) four classes of contracting systems, namely
+interconnected systems, gradient systems, Lur'e systems, and recurrent
+neural networks, and (iv) semicontracting systems and stochastic systems.
+More than 200 exercises illustrate the theory on examples and extend it in
+several theoretical directions.
+</p>
+<h2>Formal verification in Lean</h2>
+<p>The definitions, the statements, and the proofs of the results of Chapters
+1 to 4, and of the Perron-Frobenius theory of Appendix A, are formalized in
+the Lean 4 proof assistant, on top of the Mathlib library, and are checked
+by its kernel.  This formalization is the work of Anand Gokhale.  It is
+part of the open library
+<a href="https://github.com/AnandGokhale/LeanForControl">LeanForControl</a>.  For each
+chapter, a map in the repository records which Lean declaration corresponds
+to which statement of the book and where the two differ.  The formalization
+of the remaining chapters is in progress, with the whole book as the goal,
+and the repository reports its current state.
 </p>
 <h2>Book versions and purchase/download information</h2>
-<p>The book may be purchased or downloaded in the following versions:
+<p>The preprint of the second edition is available in the following versions:
 </p>
 <ul>
-<li><p><b>printed paperback version <a href="https://www.amazon.com/dp/B0B4K1BTF4">[Amazon
-link]</a></b>, publishedby Kindle Direct Publishing (7inx10in, gray-scale,
-x + 210 pages), ISBN 979-8836646806
-</p>
-</li>
 <li><p><b>tablet version <a href="https://ucsb.box.com/s/64opq9gh815eqpojnk77vjeo7yekbsm5">[PDF file]</a></b>, optimized for viewing on tablets (3x4 aspect ratio,
-color), freely downloadable from the book website
+color), freely downloadable
 </p>
 </li>
-<li><p><b>slide version <a href="https://ucsb.box.com/s/ey8y5ezzfmmpd3jp2p7xg1cqwvig3jht">[PDF file]</a></b>, that is, reformatted version suited for displaying on
-a classroom projector, freely downloadable from the book website
+<li><p><b>slide version <a href="https://ucsb.box.com/s/ey8y5ezzfmmpd3jp2p7xg1cqwvig3jht">[PDF file]</a></b>, with the same content and the same numbering, formatted
+for a classroom projector, freely downloadable
 </p>
-<ul>
-<li><p>a <b>solution manual</b> (PDF format) for instructors at accredited institutions planning to use this book for a course.
-The manual contains solutions to the recommended exercises and is freely available upon request.
+</li>
+<li><p><b>printed paperback version</b>: the second edition will be published by
+Kindle Direct Publishing in January 2027 (7inx10in, gray-scale).  The
+first edition, last revised as version 1.3 in January 2026, appeared
+under ISBN 979-8836646806.
 </p>
 </li>
 </ul>
-
-</li>
-</ul>
-<div class="infoblock">
-<div class="blockcontent">
-<p><b>Solution manual</b><br />
-I repeat: the solution manual is freely available upon request <b>ONLY</b> for instructors at accredited institutions.
-If you are not an instructor at an accredited institution, please do not email me in the hope of receiving a copy.
-</p>
-</div></div>
 <p>Additionally, the following documents are downloadable:
 </p>
 <ul>
@@ -120,10 +116,10 @@ Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)</a>:  <a href="C
 @Book{FB-CTDS,
   author =    {F. Bullo},
   title =     {Contraction Theory for Dynamical Systems},
-  year =      2026,
-  edition =   {{1.3}},
+  year =      2027,
+  edition =   {2},
   publisher = {Kindle Direct Publishing},
-  ISBN =      {979-8836646806},
+  note =      {Preprint of December 8, 2026},
   url =       {https://fbullo.github.io/ctds},
 }
 </pre></div></div>
@@ -155,7 +151,7 @@ the ability to:
 </p>
 </li>
 <li><p>retain direct anytime control over the paperback publication costs,
-retain a majority of the royalties after low fix costs, and set a low
+retain a majority of the royalties after low fixed costs, and set a low
 price,
 </p>
 </li>
@@ -186,7 +182,7 @@ Self-Publish My Mathematics Texts With Amazon</a> by Robert Ghrist
 <li><p>Spring 2022: third time and second book draft
 </p>
 </li>
-<li><p><b>Jul 1, 2022</b>: first edition online, version 1.0
+<li><p><b>Jun 1, 2022</b>: first edition, version 1.0 (announced Jul 1, 2022)
 </p>
 </li>
 <li><p>(Jul-Aug, 2022: document updated with corrected typos and minor additions)
@@ -201,7 +197,13 @@ Self-Publish My Mathematics Texts With Amazon</a> by Robert Ghrist
 <li><p>January 2026: version 1.3
 </p>
 </li>
-<li><p>January 2027: version 2.0 (work in progress)
+<li><p><b>Dec 8, 2026</b>: preprint of the second edition online
+</p>
+</li>
+<li><p>January 2027: second edition, version 2.0 (to appear)
+</p>
+</li>
+<li><p><a href="revisions.html">Editions and revision notes</a>
 </p>
 </li>
 </ul>
@@ -218,7 +220,7 @@ uses. Please email  bullo at ucsb.edu
 </p>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-11-09 07:33:09 PST, by <a href="https://github.com/wsshin/jemdoc_mathjax">jemdoc+MathJax</a>.
+Page generated 2026-12-08 09:30:31 PST, by <a href="https://github.com/wsshin/jemdoc_mathjax">jemdoc+MathJax</a>.
 </div>
 </div>
 </main>
