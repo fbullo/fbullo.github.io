@@ -52,7 +52,7 @@ html: Makefile $(FBbibfile)
 	change_string "<tr align=\"center\">" "<tr style=\"text-align: center\">" *.html */*.html; rm -f *.bak */*.bak
 # encoding: bibtex2html writes Latin-1 (0xEC for an acute i) under charset=ISO-8859-1, but GitHub
 # Pages serves charset=utf-8, so accented letters showed as U+FFFD: convert to UTF-8 (2026-11-13)
-# the same script turns the LaTeX left in the text, \url{...} and $...$, into links and HTML (2026-12-24)
+# the same script turns the LaTeX left in the text, \url{...}, $...$ and --, into links, HTML and dashes (2026-12-25)
 	/Users/bullo/bin/bibtex2html-utf8 *.html */*.html Biblio/*.bib
 # stage new pages (new co-authors, keywords, years): "git commit -a" commits only
 # files git already tracks, so new pages were never published (404 until 2026-10-15)
