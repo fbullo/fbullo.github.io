@@ -51,35 +51,39 @@ bullo at ucsb.edu
 <h2>Content</h2>
 <ul>
 <li><p>Chapter 1 “Dynamical Systems: Definition and Scientific Examples”
-Introduces the concept of dynamical systems with examples, including one-dimensional growth models, periodic solutions, and visualization techniques.
+Defines dynamical systems, equilibrium points, and stability, and introduces phase portraits and numerical simulation. The examples include population growth, the logistic equation, an upright arm held by a weak motor, and predator-prey dynamics.
 </p>
 </li>
 <li><p>Chapter 2 “Mechanical and Electromechanical Systems”
-Covers modeling of mechanical systems (single and multi-degree), rotational systems, electrical circuits, and electromechanical devices like DC motors.
+Models mechanical systems with one and two degrees of freedom, including the harmonic oscillator and the vehicle suspension, rotational systems with pendulums and gears, electrical circuits, and the DC motor.
 </p>
 </li>
 <li><p>Chapter 3 “Thermal and Fluid Systems”
-Discusses heat transfer, fluid dynamics, and linearization of nonlinear systems, with applications to thermal and fluid engineering problems.
+Models heat transfer in thermometers and buildings, on-off temperature control with hysteresis, and the flow of water in tanks. It then explains how to linearize nonlinear systems about an equilibrium point.
 </p>
 </li>
 <li><p>Chapter 4 “The Laplace Transform”
-Introduces the Laplace transform and its inverse, applying them to solve linear differential equations and discussing key properties and transform pairs.
+Introduces the Laplace transform, its properties, and its inverse via partial fraction expansions, and applies them to solve linear differential equations by hand and with symbolic software in Python.
 </p>
 </li>
 <li><p>Chapter 5 “The Transfer Function and Time Responses of Dynamical Systems”
-Explains transfer functions, impulse and step responses for first-, second-, and higher-order systems, including stability tests and special cases.
+Defines the transfer function and relates its poles to stability. It studies the impulse, step, and ramp responses of first- and second-order systems, the specifications of the step response, and the approximation of higher-order systems by their dominant poles.
 </p>
 </li>
 <li><p>Chapter 6 “Frequency Response, Resonances, and Beats in Dynamical Systems”
-Analyzes frequency response, resonance, lightly damped systems, and beating phenomena, including filter concepts and sinusoidal steady-state analysis.
+Studies the steady-state response to sinusoidal inputs, low-pass filters and bandwidth, resonance, Bode plots, and the beating phenomenon in lightly damped systems.
 </p>
 </li>
 <li><p>Chapter 7 “Control Systems: Basic Definitions and Concepts”
-Introduces control systems and block diagrams in both the time and the Laplace domains, develops proportional, feedforward, and proportional-integral control, and compares open- and closed-loop designs, highlighting the advantages of feedback.
+Introduces feedback control and block diagrams through the cruise control problem. It develops feedforward, proportional, and proportional-integral control, and shows how a delay limits the control gain and why an unstable system requires a minimum gain.
 </p>
 </li>
 <li><p>Chapter 8 “Control Systems Design”
-Presents PID controllers and their practical modifications, design methods for first- and second-order systems based on transient specifications, root locus analysis and design, and the mechanisms by which saturation, rate limits, and unmodeled dynamics can destabilize a feedback loop.
+Presents PID controllers and their practical modifications, the design of controllers from transient specifications, and the root locus method. It also explains how saturation, rate limits, unmodeled dynamics, and delays can destabilize a feedback loop.
+</p>
+</li>
+<li><p>Appendix A “Mathematical and Computational Tools”
+Reviews the calculus, complex numbers, vectors and matrices, and SI units used in the book, and describes the Python libraries behind its simulations.
 </p>
 </li>
 </ul>
@@ -90,10 +94,10 @@ new appendix reviews mathematical and computational tools.  The numbers of
 some sections, figures, and exercises differ from those of version 1.0.
 </p>
 <ul>
-<li><p>Complete book in slide/landscape format (recommended): <a href="https://ucsb.box.com/s/1a86nwaezohzzt2t9dit3ugzbzw3glon"><b>[PDF]</b></a>
+<li><p>Complete book in upright/textbook format: <a href="https://ucsb.box.com/s/cq8yiaxuigrkkll5x3iy16thvdvk5pzz"><b>[PDF file]</b></a>
 </p>
 </li>
-<li><p>Complete book in upright/textbook format: <a href="https://ucsb.box.com/s/cq8yiaxuigrkkll5x3iy16thvdvk5pzz"><b>[PDF file]</b></a>
+<li><p>Complete book in slide/landscape format (recommended): <a href="https://ucsb.box.com/s/1a86nwaezohzzt2t9dit3ugzbzw3glon"><b>[PDF]</b></a>
 </p>
 </li>
 <li><p>Archive of the figures, in PDF format: <a href="LecturesDynamicalSystems-Figures-FB.tgz"><b>[tgz]</b></a>
@@ -103,10 +107,6 @@ some sections, figures, and exercises differ from those of version 1.0.
 </p>
 </li>
 </ul>
-<p><b>Accessibility.</b>  Both formats are tagged PDFs with descriptions of the
-figures, for use with screen readers.  If you have difficulty using either
-format, please write to me.
-</p>
 <p>Future versions will correct errors and add content.  This page always
 carries the current version, so please link here rather than to a copy.
 </p>
@@ -120,6 +120,13 @@ carries the current version, so please link here rather than to a copy.
   url =       {https://fbullo.github.io/lds}
 }
 </pre></div></div>
+<h2>Accessibility</h2>
+<p>The book is accessible.  Both formats are tagged PDFs for use with screen
+readers, with structured headings, lists, tables, and formulas, descriptions
+of the figures, and text colors chosen for contrast.  Both files pass the
+automated checks of the PDF/UA-2 accessibility standard.  If you have
+difficulty using either format, please write to me.
+</p>
 <h2>Copyright information</h2>
 <p>Copyright © Francesco Bullo 2023-2027.  These lecture notes are made
 available free of charge for personal, educational, and other
@@ -172,7 +179,7 @@ uses. Please email  bullo at ucsb.edu
 </p>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-24 14:34:41 HST, by <a href="https://github.com/wsshin/jemdoc_mathjax">jemdoc+MathJax</a>.
+Page generated 2026-12-24 15:21:26 HST, by <a href="https://github.com/wsshin/jemdoc_mathjax">jemdoc+MathJax</a>.
 </div>
 </div>
 </main>
