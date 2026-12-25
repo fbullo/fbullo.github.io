@@ -14,8 +14,8 @@ plt.rcParams.update({"text.usetex": True, "font.family": "serif", "font.serif": 
     "patch.linewidth": 0.5, "figure.constrained_layout.use": True})
 
 y = np.linspace(-3, 3, 601)
-fig, ax = plt.subplots(figsize=(1.94, 1.45))
+fig, ax = plt.subplots(figsize=(2.91, 1.62))
 ax.plot(y, np.clip(y, -1, 1), color='#0055A4')
 ax.set(xlabel='$y$', ylabel=r'$\mathrm{sat}(y)$', xlim=(-3, 3), ylim=(-1.5, 1.5),
-       xticks=[-3, -1, 0, 1, 3], yticks=[-1, 0, 1])
+       xticks=[-3, -1, 0, 1, 3], yticks=[-1, 0, 1], aspect='equal')
 fig.savefig('ch01-saturation.pdf')

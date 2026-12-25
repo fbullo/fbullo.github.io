@@ -14,7 +14,7 @@ plt.rcParams.update({"text.usetex": True, "font.family": "serif", "font.serif": 
     "patch.linewidth": 0.5, "figure.constrained_layout.use": True})
 
 # Define a range of time constants and time range for the simulation
-time_constants = [10, 8, 5, 3, 2, 1, 0.5]
+time_constants = [0.5, 1, 2, 3, 5, 8, 10]
 t = np.linspace(0, 25, 1000)
 
 # Define your preferred color vector
@@ -47,16 +47,18 @@ axs[2].plot(t, t, label='unit ramp', color='#666666', linestyle='--', lw=0.8)
 
 # Axes: the impulse panel shows the first 5 time units only
 axs[0].set_xlim(0, 5); axs[0].set_ylim(0, 2.1); axs[0].set_ylabel(r'$y_{\mathrm{impulse}}(t)$')
-axs[1].set_xlim(0, 25); axs[1].set_ylim(0, 1.1); axs[1].set_ylabel(r'$y_{\mathrm{step}}(t)$')
+axs[1].set_xlim(0, 25); axs[1].set_ylim(0, 1.4); axs[1].set_ylabel(r'$y_{\mathrm{step}}(t)$')
 axs[1].tick_params(labelbottom=False)
 axs[2].set_ylim(0, 25); axs[2].set_ylabel(r'$y_{\mathrm{ramp}}(t)$'); axs[2].set_xlabel('time $t$')
 axs[2].legend(loc='upper left', ncol=2, columnspacing=1, handlelength=1.5)
 fig.align_ylabels()
 
-# Add arrow with text
-arrow = dict(boxstyle="rarrow,pad=0.4", fc="white", ec='#0055A4', lw=0.6)
-axs[0].text(3.3, 0.8, "increasing $\\tau$", ha="center", va="center", rotation=-20, color='#0055A4', bbox=arrow)
-axs[1].text(16, 0.35, "increasing $\\tau$", ha="center", va="center", rotation=-20, color='#0055A4', bbox=arrow)
-axs[2].text(19.5, 4.5, "increasing $\\tau$", ha="center", va="center", rotation=-20, color='#0055A4', bbox=arrow)
+# Thin arrows across the curves where they are ordered by tau, with the label next to the tail
+for ax, x, tail, tip, side in [(axs[0], 0.25, 1.75, 0.03, 'left'), (axs[1], 3, 1.25, 0.18, 'left'),
+                               (axs[2], 20, 23, 10, 'right')]:
+    ax.annotate('', xy=(x, tip), xytext=(x, tail),
+                arrowprops=dict(arrowstyle='-|>', color='#4d4d4d', lw=0.8, shrinkA=0, shrinkB=0))
+    ax.annotate(r'increasing $\tau$', xy=(x, tail), xytext=(4 if side == 'left' else -4, 0),
+                textcoords='offset points', ha=side, va='center', color='#4d4d4d')
 
 plt.savefig('ch05-firstorder-responses.pdf')

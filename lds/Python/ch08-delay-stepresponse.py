@@ -44,7 +44,7 @@ for i, k in enumerate(k_values):
     # Pre-allocate with m+N+1 to accommodate negative-time history (zeros)
     y = np.zeros(m + N + 1)
 
-    # Time loop (method of steps, forward Euler)
+    # Time loop (forward Euler with a history buffer)
     for n in range(N):
         yn    = y[m + n]        # y(t_n)
         y_del = y[n]            # y(t_n - T)

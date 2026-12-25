@@ -26,9 +26,14 @@ YLIM = (-7, 7)
 tau = 0.3      # Time constant tau (>0)
 T = 1.0        # Delay T (>0)
 
-# gnbrown35 (text needs 4.5:1); marks added 2026-09-24
-BROWN = '#cc4d00'
+BROWN = '#a43e00'   # 4.5:1 also on the shaded half-plane
 BLUE = '#0055A4'
+# Gains at which the arrows are drawn, for each Padé order
+ALL = lambda s: True
+ARROWS = {1: [(0.9, ALL), (6.4, lambda s: s.real > 10)],
+          2: [(0.6, ALL)],
+          3: [(0.6, ALL), (0.2, lambda s: abs(s.imag) > 4)],
+          4: [(0.6, ALL), (0.2, lambda s: s.real < -8)]}
 LABEL_OFFSET = {1: (3, 3), 2: (3, 3), 3: (4, -3), 4: (3, 2)}
 
 def critical_gain(G, Kmax=50.0):
@@ -55,6 +60,24 @@ def root_locus(G):
         loci.append(roots[linear_sum_assignment(abs(loci[-1][:, None] - roots[None, :]))[1]])
     return np.array(loci)
 
+def shade_unstable(ax):
+    """Shade the unstable half-plane Re(s) > 0, up to the right end of the plot.
+    Call after the last set_xlim."""
+    ax.axvspan(0, ax.get_xlim()[1], color="#f9eadf", lw=0, zorder=0)
+
+def direction_arrows(ax, G, marks, color):
+    """Arrowheads in the direction of increasing gain k.  Each mark is (k, test): the arrow
+    is drawn at the closed-loop poles s for that gain k that satisfy test(s)."""
+    num, den = np.poly1d(G.num[0][0]), np.poly1d(G.den[0][0])
+    for k, test in marks:
+        for s in (den + k*num).roots:
+            if test(s):
+                ds = -num(s) / (den.deriv()(s) + k*num.deriv()(s))      # ds/dk
+                e = s + 1e-2*ds/abs(ds)
+                ax.annotate("", xy=(e.real, e.imag), xytext=(s.real, s.imag), zorder=4,
+                            arrowprops=dict(arrowstyle="-|>", color=color, lw=0.8, mutation_scale=7,
+                                            shrinkA=0, shrinkB=0))
+
 def make_open_loop(tau: float, T: float, order: int):
     """Build open-loop transfer function G0(s)*Padé(order)(s) (without gain K)."""
     G0 = ctrl.tf([1.0], [tau, 1.0])        # 1/(tau s + 1)
@@ -68,10 +91,11 @@ def plot_and_save_root_locus(G: ctrl.TransferFunction, order: int):
     # Branches of the root locus, open-loop poles (crosses) and zeros (circles)
     loci, poles, zeros = root_locus(G), G.poles(), G.zeros()
     ax.plot(loci.real, loci.imag, color=BLUE, lw=1)
+    direction_arrows(ax, G, ARROWS[order], BLUE)
     ax.plot(poles.real, poles.imag, 'x', color=BLUE, ms=5, mew=1)
     ax.plot(zeros.real, zeros.imag, 'o', color=BLUE, ms=4, mew=1, mfc='none')
-    ax.axvline(0.0, color='k', lw=0.6)
-    ax.axhline(0.0, color='k', lw=0.6)
+    ax.axvline(0.0, color='k', lw=0.6, zorder=1.5)   # under the locus
+    ax.axhline(0.0, color='k', lw=0.6, zorder=1.5)
 
     # Mark where the locus crosses the imaginary axis
     Kc, sc = critical_gain(G)
@@ -99,6 +123,7 @@ def plot_and_save_root_locus(G: ctrl.TransferFunction, order: int):
     box = ax.get_window_extent()
     half_width = (YLIM[1] - YLIM[0]) / 2 * box.width / box.height
     ax.set_xlim(-half_width, half_width)
+    shade_unstable(ax)
 
     pdf_name = f'ch08-delay-rootlocus-pade{order}.pdf'
     plt.savefig(pdf_name)

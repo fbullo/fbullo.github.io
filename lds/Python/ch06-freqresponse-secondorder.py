@@ -50,7 +50,7 @@ colors = [
 ]
 
 # Plot frequency response for each damping ratio
-fig, ax = plt.subplots(figsize=(3.22, 1.93))
+fig, ax = plt.subplots(figsize=(4.83, 2.6))
 for idx, zeta in enumerate(damping_ratios):
     frequency_response = 1 / np.sqrt(
         (1 - frequency_ratios**2)**2 + (2 * zeta * frequency_ratios)**2
@@ -81,8 +81,8 @@ ax.annotate(
                     shrinkA=0, shrinkB=0)
 )
 ax.text(
-    0.7, 2.65,
-    'increasing\n' r'$\zeta$',
+    0.71, 2.6,
+    r'increasing $\zeta$',
     ha="right", va="center", color=arrow_color
 )
 
@@ -132,12 +132,12 @@ for idx, zeta in enumerate(damping_ratios):
                       color=colors[idx])
 
 # Thin arrows at omega = 0.3: at low frequency, the curves are ordered by zeta
-for ax_, (top, bottom), (y, va) in ((mag_ax, (8, -20), (8, 'bottom')),
-                                    (phase_ax, (3, -88), (-98, 'top'))):
+for ax_, (top, bottom), (y, va) in ((mag_ax, (14, -20), (16, 'bottom')),
+                                    (phase_ax, (14, -88), (17, 'bottom'))):
     ax_.annotate('', xy=(0.3, bottom), xytext=(0.3, top),
                  arrowprops=dict(arrowstyle='-|>', color=arrow_color, lw=0.8,
                                  shrinkA=0, shrinkB=0))
-    ax_.text(0.28, y, 'increasing\n' r'$\zeta$', ha='right', va=va,
+    ax_.text(0.3, y, r'increasing $\zeta$', ha='center', va=va,
              color=arrow_color)
 
 # Magnitude subplot formatting
@@ -149,7 +149,7 @@ mag_ax.set_yticks([-40, -20, 0, 20, 40])
 phase_ax.set_xlabel(r'frequency $\omega$ (rad/s)')
 phase_ax.set_ylabel(r'phase (deg)')
 phase_ax.set_xlim(0.1, 10)
-phase_ax.set_ylim(-190, 10)
+phase_ax.set_ylim(-190, 48)
 phase_ax.set_yticks([-180, -135, -90, -45, 0])
 fig.align_ylabels()
 

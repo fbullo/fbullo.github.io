@@ -15,8 +15,8 @@ plt.rcParams.update({"text.usetex": True, "font.family": "serif", "font.serif": 
 
 # An integrator with delayed negative feedback (Section "A delay in the loop
 # limits the gain", Chapter 7): x'(t) = kP (r(t-T) - x(t-T)), with a
-# unit step r and x = 0 before time 0.  Simulated by the method of steps with
-# a history buffer (forward Euler), as in Section "Systems with delays".  The
+# unit step r and x = 0 before time 0.  Simulated by the forward Euler
+# method with a history buffer, as in Section "Systems with delays".  The
 # loop is stable if and only if kP T < pi/2; near that value the response
 # oscillates with period close to 4T.
 

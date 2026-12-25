@@ -22,8 +22,8 @@ def heat_flow_dynamics(T1, T2, T3, c1, c2, c3, r12, r23, k, Tac, Text):
     return T1_dot, T2_dot, T3_dot, u
 
 # Parameters
-c1, c2, c3, r12, r23, r1ext, Text, Tac, k = 1000, 1000, 1000, 0.2, 0.9, .5, 30, 20, 3.0; 
-t_end = 5400; dt = t_end / 24000; times = np.arange(0, t_end + dt, dt)
+c1, c2, c3, r12, r23, r1ext, Text, Tac, k = 1e6, 1e6, 1e6, 0.002, 0.009, 0.005, 30, 20, 300  # J/K, K/W, C, W/K
+t_end = 54000; dt = t_end / 24000; times = np.arange(0, t_end + dt, dt)
 
 # Initialize values
 T1, T2, T3 = 15.0, 18.0, 27.0
@@ -42,15 +42,15 @@ orngs = ['#471b00', '#752d00', '#a43e00', '#d35000', '#ff6100', '#ff7f1a', '#ff9
 ax1.plot(times, T1_vals, color=blues[1]); ax1.plot(times, T2_vals, color=blues[3]); ax1.plot(times, T3_vals, color=blues[4])
 for y, name in [(22, 'lower bound'), (24, 'upper bound')]:
     ax1.axhline(y=y, color=orngs[3], linestyle='--', linewidth=1)
-    ax1.text(5390, y + (0.3 if y == 24 else -0.3), rf'{name} ${y}^\circ$C', color='#cc4d00', ha='right',
+    ax1.text(53900, y + (0.3 if y == 24 else -0.3), rf'{name} ${y}^\circ$C', color='#cc4d00', ha='right',
              va='bottom' if y == 24 else 'top', fontsize=8, bbox=dict(facecolor='white', edgecolor='none', pad=1))
 ax1.set_ylabel(r'temperature ($^\circ$C)'); ax1.set_ylim(15, 30); ax1.set_yticks([15, 20, 25, 30])
-for x, y, label in [(900, 25, '$T_1(t)$'), (1800, 26.25, '$T_2(t)$'), (2700, 23, '$T_3(t)$')]:
+for x, y, label in [(9000, 25, '$T_1(t)$'), (18000, 26.25, '$T_2(t)$'), (27000, 23, '$T_3(t)$')]:
     ax1.text(x, y, label, ha='center', va='center', bbox=dict(facecolor='white', edgecolor='none', pad=1))
 
 # Second subplot (Control signal)
-ax2.plot(times, u_vals, color='black', lw=1); ax2.set_xlabel(r'time $t$ (min)'); ax2.set_ylabel('$u(t)$')
-ax2.set_xlim(0, t_end); ax2.set_xticks([0, 1800, 3600, 5400], ['0', '30', '60', '90'])
+ax2.plot(times, u_vals, color='black', lw=1); ax2.set_xlabel(r'time $t$ (h)'); ax2.set_ylabel('$u(t)$')
+ax2.set_xlim(0, t_end); ax2.set_xticks([0, 18000, 36000, 54000], ['0', '5', '10', '15'])
 ax2.set_yticks([0, 1], ['OFF', 'ON']); ax2.set_ylim(-0.1, 1.1); fig.align_ylabels()
 
 # Save the figure

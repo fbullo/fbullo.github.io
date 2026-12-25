@@ -21,14 +21,14 @@ def heat_flow_dynamics(t, state, c1, c2, c3, r12, r23):
     return [T1_dot, T2_dot, T3_dot]
 
 # Parameters for the heat flow system
-c1 = 1000  # Heat capacity of room 1 (J/C)
-c2 = 1000  # Heat capacity of room 2 (J/C)
-c3 = 1000  # Heat capacity of room 3 (J/C)
-r12 = 0.2  # Thermal resistance between rooms 1 and 2 (C/W)
-r23 = 0.9  # Thermal resistance between rooms 2 and 3 (C/W)
+c1 = 1e6  # Heat capacity of room 1 (J/K)
+c2 = 1e6  # Heat capacity of room 2 (J/K)
+c3 = 1e6  # Heat capacity of room 3 (J/K)
+r12 = 0.002  # Thermal resistance between rooms 1 and 2 (K/W)
+r23 = 0.009  # Thermal resistance between rooms 2 and 3 (K/W)
 
 # Time array and initial conditions: [T1, T2, T3]
-t = np.linspace(0, 1800, 12000)
+t = np.linspace(0, 18000, 12000)
 initial_conditions = [20.0, 28.0, 35.0]
 sol = solve_ivp(heat_flow_dynamics, [t[0], t[-1]], initial_conditions, t_eval=t, args=(c1, c2, c3, r12, r23), method='RK45')
 
@@ -38,9 +38,9 @@ blues = ['#002447', '#003c76', '#0055A4', '#006CD4', '#0085ff', '#239cff', '#58b
 plt.plot(sol.t, sol.y[0], color=blues[1]); plt.plot(sol.t, sol.y[1], color=blues[3]); plt.plot(sol.t, sol.y[2], color=blues[4])
 
 # Add LaTeX labels to the plot
-for x, y, label in [(300, 24.5, '$T_1(t)$'), (600, 26.6, '$T_2(t)$'), (900, 29.5, '$T_3(t)$')]:
+for x, y, label in [(3000, 24.5, '$T_1(t)$'), (6000, 26.6, '$T_2(t)$'), (9000, 29.5, '$T_3(t)$')]:
     plt.text(x, y, label, ha='center', va='center', bbox=dict(facecolor='white', edgecolor='none', pad=1))
 
-plt.xlabel(r'time $t$ (min)'); plt.ylabel(r'temperature ($^\circ$C)'); plt.yticks([20, 25, 30, 35])
-plt.xticks([0, 600, 1200, 1800], ['0', '10', '20', '30']); plt.xlim(0, 1800)
+plt.xlabel(r'time $t$ (h)'); plt.ylabel(r'temperature ($^\circ$C)'); plt.yticks([20, 25, 30, 35])
+plt.xticks([3600*h for h in range(6)], ['0', '1', '2', '3', '4', '5']); plt.xlim(0, 18000)
 plt.savefig("ch03-building.pdf")

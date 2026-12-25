@@ -44,17 +44,19 @@ for idx, zeta in enumerate(damping_ratios):
     axs[2].plot(t_ramp, y_ramp, line_style, label=f'$\\zeta = {zeta:g}$', color=colors[idx])
 
 # Set plot properties
-axs[0].set_xlim(0, 12); axs[0].set_ylim(-1.1, 1.1); axs[0].set_ylabel(r'$y_{\mathrm{impulse}}(t)$')
-axs[1].set_ylim(-0.1, 2.1); axs[1].set_ylabel(r'$y_{\mathrm{step}}(t)$')
+axs[0].set_xlim(0, 12); axs[0].set_ylim(-1.1, 1.65); axs[0].set_ylabel(r'$y_{\mathrm{impulse}}(t)$')
+axs[1].set_ylim(-0.1, 2.65); axs[1].set_ylabel(r'$y_{\mathrm{step}}(t)$')
 axs[2].set_ylim(0, 12); axs[2].set_yticks([0, 3, 6, 9, 12]); axs[2].set_ylabel(r'$y_{\mathrm{ramp}}(t)$'); axs[2].set_xlabel('time $t$')
 axs[2].legend(loc='upper left', ncol=3, columnspacing=1, handlelength=1.5)
 fig.align_ylabels()
 
-# Add arrow with text
-arrow = dict(boxstyle="rarrow,pad=0.4", fc="white", ec='#0055A4', lw=0.6)
-axs[0].text(4.8, 0.6, "increasing $\\zeta$", ha="center", va="center", rotation=-20, color='#0055A4', bbox=arrow)
-axs[1].text(6.2, 1.65, "increasing $\\zeta$", ha="center", va="center", rotation=-20, color='#0055A4', bbox=arrow)
-axs[2].text(10, 2.4, "increasing $\\zeta$", ha="center", va="center", rotation=-20, color='#0055A4', bbox=arrow)
+# Thin arrows across the curves where they are ordered by zeta, with the label next to the tail
+for ax, x, tail, tip, side in [(axs[0], 1.2, 1.35, 0.08, 'left'), (axs[1], 2.2, 2.35, 0.25, 'left'),
+                               (axs[2], 10, 11.3, 4.6, 'right')]:
+    ax.annotate('', xy=(x, tip), xytext=(x, tail),
+                arrowprops=dict(arrowstyle='-|>', color='#4d4d4d', lw=0.8, shrinkA=0, shrinkB=0))
+    ax.annotate(r'increasing $\zeta$', xy=(x, tail), xytext=(4 if side == 'left' else -4, 0),
+                textcoords='offset points', ha=side, va='center', color='#4d4d4d')
 
 # Save the plot to a PDF file
 plt.savefig('ch05-secondorder-responses.pdf')
