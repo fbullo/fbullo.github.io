@@ -191,14 +191,531 @@ directly as a <i>regular pairing</i>.
 <a href="https://anandgokhale.github.io">Anand Gokhale</a>, in the library
 <a href="https://github.com/AnandGokhale/ControlLib">ControlLib</a>.
 </p>
-<p>The itemized list of changes will be posted here with the second edition in
-January 2027.
+<h3>Itemized list of changes</h3>
+<p>Result, section, and exercise numbers below are those of edition 2.0.  An
+exercise is listed as new when revision 1.3 has no exercise with the same
+content.  Of the 206 exercises of edition 2.0, 115 are new.  The other 91
+were carried over from revision 1.3, renumbered, and in many cases revised.
+</p>
+<p><b>General changes.</b>  Warm-up exercises are now marked with the symbol ▷, and
+the symbol ▶ marks instructive exercises.  A large number of typos, small
+inaccuracies, and gaps in the exposition have been corrected, most of them
+identified with the help of AI assistants.  Several exercises of revision
+1.3 are now results in the text, among them Nagumo's Theorem 2.6,
+equilibrium tracking with feedforward prediction (Theorem 5.14), and the
+incremental multiplier matrices of elementwise and incrementally
+sector-bounded maps (Section 9.3).  The examples on Lotka&ndash;Volterra
+population dynamics and on Daganzo traffic models, and the exercises on
+dynamic programming and on Yorke's fixed point theorem, are not part of
+edition 2.0.
+</p>
+<p><b>Chapter 1, A Primer on Contraction Maps and Fixed Points</b> (Chapter 1 of
+revision 1.3, retitled).  The discussions of strict, but not uniformly
+strict, contractions and of pseudocontractions are now Lemmas 1.13 and 1.14,
+with proofs.  Section 1.6 is a new appendix on the complete metric spaces
+used in the book.
+</p>
+<p>New exercises in Chapter 1:
+</p>
+<ul>
+<li><p>E1.3 Hilbert's projective metric and Birkhoff's Contraction Theorem
+</p>
+</li>
+<li><p>E1.4 Elementary contracting and nonexpansive maps
+</p>
+</li>
+<li><p>E1.10 The Sinkhorn iteration as a Hilbert-metric contraction
+</p>
+</li>
+<li><p>E1.12 Quasi-contractions and Ćirić's Fixed Point Theorem
+</p>
+</li>
+<li><p>E1.13 The Hausdorff distance and minimal invariant sets
+</p>
+</li>
+</ul>
+<p><b>Chapter 2, A Primer on Nonlinear Systems Theory</b> (new).  The chapter
+expands Appendix A of revision 1.3, on stability theory, and has no
+exercises.  New sections treat the Dini derivative and differential
+inequalities (Section 2.2.3), equilibria and the Halpern&ndash;Bergman
+Equilibrium Theorem 2.4 (Section 2.3), invariant sets and Nagumo's Theorem
+2.6 (Section 2.4), and the Lyapunov criteria for invariant state spaces, for
+continuous Lyapunov functions, and for discrete-time systems (Sections 2.5.2
+to 2.5.4).  Section 2.7, on monotone systems and the Kamke&ndash;Müller
+conditions, comes from Chapter 4 of revision 1.3.
+</p>
+<p><b>Chapter 3, Norms, Induced Norms, and Log Norms</b> (Chapter 2 of revision 1.3,
+retitled).  Section 3.6 defines regular pairings directly and replaces the
+weak pairings of revision 1.3.  The appendix on linear matrix inequalities
+of revision 1.3 is gone: the congruence transformations and the Schur
+complement are now Exercises E3.1 and E3.2, and the S-Lemma is in Section
+9.6.
+</p>
+<p>New exercises in Chapter 3:
+</p>
+<ul>
+<li><p>E3.1 Congruence transformations (from the appendix on linear matrix
+inequalities of revision 1.3)
+</p>
+</li>
+<li><p>E3.2 The Schur complement (from the appendix on linear matrix inequalities
+of revision 1.3)
+</p>
+</li>
+<li><p>E3.12 Why the logarithmic norm is called logarithmic
+</p>
+</li>
+<li><p>E3.16 The Cayley transform and the trapezoidal integration rule
+</p>
+</li>
+<li><p>E3.18 Bendixson's rectangle: Localizing the spectrum with the symmetric
+and skew parts
+</p>
+</li>
+<li><p>E3.26 Time-varying Coppel's inequality for discrete-time systems and
+contraction on average
+</p>
+</li>
+<li><p>E3.29 The Promotion Lemma and its consequences
+</p>
+</li>
+<li><p>E3.30 Comparison Lemma for cooperative linear systems
+</p>
+</li>
+<li><p>E3.33 Fast switching and averaged dynamics
+</p>
+</li>
+<li><p>E3.37 Majorant Hurwitz/Schur implies diagonally stable
+</p>
+</li>
+<li><p>E3.39 Contraction rate versus overshoot
+</p>
+</li>
+<li><p>E3.40 A common ε-optimal norm for commuting matrices
+</p>
+</li>
+<li><p>E3.41 Strict inclusions between the classes of Hurwitz matrices
+</p>
+</li>
+<li><p>E3.43 Proof of the properties of a regular pairing
+</p>
+</li>
+<li><p>E3.44 The upper pairing is a regular pairing
+</p>
+</li>
+<li><p>E3.45 The sign and max pairings are regular pairings
+</p>
+</li>
+<li><p>E3.46 Pullback of a regular pairing
+</p>
+</li>
+<li><p>E3.47 Regular pairing for differentiable norms and the ℓ<sub>p</sub>
+pairing
+</p>
+</li>
+<li><p>E3.51 A common polyhedral contraction norm for switched linear systems
+under arbitrary switching
+</p>
+</li>
+<li><p>E3.52 A common weighted Euclidean contraction norm for switched linear
+systems under arbitrary switching
+</p>
+</li>
+</ul>
+<p><b>Chapter 4, Lipschitz Maps and Contracting Systems</b> (new).  Sections 4.2 and
+4.3 come from Chapter 3 of revision 1.3, except Section 4.2.4 on monotone
+maps, which comes from Chapter 4.  New are Section 4.3.1 on existence,
+forward uniqueness, and completeness (Theorem 4.10), Section 4.4 on the
+three grades of contractivity in continuous and discrete time, Section 4.5
+on five running families of examples, and the appendix Section 4.6 on
+almost-everywhere Jacobian characterizations (Theorem 4.28).
+</p>
+<p>New exercises in Chapter 4:
+</p>
+<ul>
+<li><p>E4.2 Pairing independence of the one-sided Lipschitz constant
+</p>
+</li>
+<li><p>E4.3 Proofs of the Demidovich equivalences
+</p>
+</li>
+<li><p>E4.5 Mean value inequalities via Dini derivatives
+</p>
+</li>
+<li><p>E4.7 One-sided Lipschitz constants of monotone maps
+</p>
+</li>
+<li><p>E4.9 Continuation on a closed invariant domain
+</p>
+</li>
+<li><p>E4.10 Main Equivalence Theorem in discrete time
+</p>
+</li>
+<li><p>E4.12 A molecule sequestered by multiple substrates
+</p>
+</li>
+</ul>
+<p><b>Chapter 5, Properties of Strongly Contracting Systems</b> (from Chapter 3 of
+revision 1.3).  Property #5, equilibrium tracking, is new (Section 5.2.5,
+Theorems 5.13 and 5.14), and Theorem 5.14 comes from an exercise of revision
+1.3.  Section 5.3 expands the appendix of revision 1.3 on discrete-time
+contracting dynamics into the discrete-time counterparts of Properties #1
+to #5 (Theorems 5.17, 5.19, 5.20, 5.23, and 5.24).  Section 5.4 is a new
+summary, with a dictionary between continuous and discrete time (Table 5.1).
+</p>
+<p>New exercises in Chapter 5:
+</p>
+<ul>
+<li><p>E5.1 A-priori and a-posteriori error estimates for strongly contracting
+flows
+</p>
+</li>
+<li><p>E5.5 Intrinsic distance and contraction on nonconvex sets
+</p>
+</li>
+<li><p>E5.10 Contraction on average
+</p>
+</li>
+<li><p>E5.11 Contraction with time-varying weights and averaging functions
+</p>
+</li>
+<li><p>E5.12 The Riccati differential equation in the Thompson metric
+</p>
+</li>
+<li><p>E5.14 Long cascades: Contraction and slow propagation
+</p>
+</li>
+<li><p>E5.16 Contractivity of a vector field and of its forward Euler map: An
+equivalence
+</p>
+</li>
+<li><p>E5.17 Sharp forward Euler contractivity in weighted ℓ<sub>1</sub> and
+ℓ<sub>∞</sub> norms
+</p>
+</li>
+<li><p>E5.18 Uniform accumulation of local errors in numerical integration
+</p>
+</li>
+<li><p>E5.20 The equilibrium map of the biochemical network
+</p>
+</li>
+<li><p>E5.21 Jacobi and Gauss&ndash;Seidel algorithms for diagonally dominant matrices
+</p>
+</li>
+<li><p>E5.22 Totally asynchronous iterations of ℓ<sub>∞</sub>-contractions
+</p>
+</li>
+</ul>
+<p><b>Chapter 6, Properties of Nonexpansive Systems</b> (new).  The chapter rewrites
+the section on weakly contracting systems of Chapter 4 of revision 1.3.
+Complete proofs are now given for the Dichotomy Theorem 6.2 and the
+Convergence Theorem 6.7, and for their discrete-time counterparts, Theorems
+6.13 and 6.16.  New results characterize the geometry of the equilibrium and
+fixed-point sets (Theorems 6.3 and 6.14) and the convergence of fixed-point
+flows and of averaged nonexpansive iterations (Theorems 6.9 and 6.18).
+Section 6.4, on radial profiles, comparison flows, and strict contraction
+(Theorems 6.21 and 6.23), and the summary Section 6.5, with Table 6.2, are
+new.  I wish to thank Eduardo D. Sontag for his contributions to the proof
+of Theorem 6.7.
+</p>
+<p>New exercises in Chapter 6:
+</p>
+<ul>
+<li><p>E6.1 Nonexpansivity depends on the norm
+</p>
+</li>
+<li><p>E6.2 ω-limit sets of infinitesimally nonexpansive systems
+</p>
+</li>
+<li><p>E6.3 Bounded analytic curves with velocity of constant polyhedral norm
+</p>
+</li>
+<li><p>E6.6 Linear&ndash;geometric scalar comparison
+</p>
+</li>
+<li><p>E6.7 Distinct norms and the local geometric overshoot
+</p>
+</li>
+<li><p>E6.8 The radial modulus inequality is independent of the pairing
+</p>
+</li>
+<li><p>E6.9 Linear error bounds for basic maps
+</p>
+</li>
+</ul>
+<p><b>Chapter 7, Interconnected Systems</b> (new).  The composite norms come from
+Chapter 2 of revision 1.3 and the networks of contracting systems from
+Chapter 3.  New are the aggregate majorants (Section 7.2.2), the
+Two-Time-Scale Interconnection Theorem 7.6, the applications to online
+feedback optimization, low-gain integral control, primal-dual gradient
+dynamics, and sensitivity conditioning (Section 7.5), and the discrete-time
+Network Contraction and Two-Time-Scale Interconnection Theorems 7.17 and
+7.18 (Section 7.6).
+</p>
+<p>New exercises in Chapter 7:
+</p>
+<ul>
+<li><p>E7.3 Positive scalings and convex combinations of contracting vector
+fields
+</p>
+</li>
+<li><p>E7.4 Parallel, cascade, and feedback interconnections
+</p>
+</li>
+<li><p>E7.5 Proof of the Network Contraction Theorem via regular pairings
+</p>
+</li>
+<li><p>E7.7 Incremental ISS of networked systems with delays
+</p>
+</li>
+<li><p>E7.10 Convergence rate in the fast-limit
+</p>
+</li>
+<li><p>E7.12 Perov's Contraction Theorem
+</p>
+</li>
+</ul>
+<p><b>Chapter 8, Gradient Systems</b> (new).  The convex functions, gradient flows,
+and distributed primal-dual dynamics of Chapter 4 of revision 1.3 are now
+Sections 8.2 and 8.3.  New are the radial-curvature rates (Theorem 8.8), the
+saddle-point and primal-dual gradient dynamics (Theorems 8.13 and 8.15), the
+gradient dynamics for composite optimization, with the proximal operator and
+the Moreau envelope (Section 8.4, Theorems 8.27 and 8.30), the gradient
+dynamics for games (Section 8.5, Theorems 8.32 to 8.35), and parametric
+optimization and equilibrium tracking (Section 8.6).
+</p>
+<p>New exercises in Chapter 8:
+</p>
+<ul>
+<li><p>E8.2 Contractivity of the explicit gradient step
+</p>
+</li>
+<li><p>E8.3 One-point convexity: Star-convex costs and pseudocontracting gradient
+flows
+</p>
+</li>
+<li><p>E8.4 Convergence under the Polyak&ndash;Łojasiewicz inequality
+</p>
+</li>
+<li><p>E8.5 Radial curvature: Three examples
+</p>
+</li>
+<li><p>E8.6 Radial profiles for Bernoulli and Poisson gradient flows
+</p>
+</li>
+<li><p>E8.7 Sensitivity analysis in convex optimization
+</p>
+</li>
+<li><p>E8.9 Gradient flows contracting in the ℓ<sub>∞</sub> norm
+</p>
+</li>
+<li><p>E8.10 Properties of the proximal operator and the Moreau envelope
+</p>
+</li>
+<li><p>E8.11 A catalog of proximal operators and Moreau envelopes
+</p>
+</li>
+<li><p>E8.12 Convexity and discrete-time contractivity: The backward Euler or
+proximal point map
+</p>
+</li>
+<li><p>E8.13 Limits and smoothing bias of the Moreau envelope
+</p>
+</li>
+<li><p>E8.14 Sharp contraction rate for proximal gradient flows
+</p>
+</li>
+<li><p>E8.15 Logarithmic norm of augmented saddle matrices
+</p>
+</li>
+<li><p>E8.16 Parameter sensitivity of proximal operators
+</p>
+</li>
+<li><p>E8.17 Parameter bounds for optimization dynamics
+</p>
+</li>
+<li><p>E8.18 Proximal gradient dynamics for LASSO
+</p>
+</li>
+</ul>
+<p><b>Chapter 9, Lur'e Systems</b> (new).  The section on nonlinear systems in Lur'e
+form of Chapter 3 of revision 1.3 and several of its exercises are now
+Sections 9.3 and 9.4.  New are the scalar feedback and slope restrictions of
+Section 9.2 and the exact vertex criterion for absolute contractivity
+(Theorem 9.10).  Section 9.5 applies the theory to weighted gradient
+dynamics, which extends an exercise of revision 1.3, to contracting feedback
+design, and to discrete-time optimization algorithms.  The appendix Section
+9.6, on the S-procedure and the S-Lemma, comes from the appendix on linear
+matrix inequalities of revision 1.3.
+</p>
+<p>New exercises in Chapter 9:
+</p>
+<ul>
+<li><p>E9.1 Slope restriction and the pointwise slope bound
+</p>
+</li>
+<li><p>E9.3 A catalog of cocoercive maps
+</p>
+</li>
+<li><p>E9.4 Incremental multiplier matrices for the softmax map
+</p>
+</li>
+<li><p>E9.6 Realizability and the necessity of the absolute contractivity LMI
+</p>
+</li>
+<li><p>E9.7 Saturated state feedback and two vertex inequalities
+</p>
+</li>
+<li><p>E9.8 An analog circuit for quadratic programming
+</p>
+</li>
+<li><p>E9.9 Optimization-based feedback as an implicit Lur'e system
+</p>
+</li>
+<li><p>E9.10 Non-Euclidean contractivity of Lur'e systems
+</p>
+</li>
+<li><p>E9.11 Positive comparison for Lur'e systems
+</p>
+</li>
+<li><p>E9.12 Continuous piecewise-affine vector fields
+</p>
+</li>
+<li><p>E9.13 Rotation and dissipation in weighted gradient dynamics
+</p>
+</li>
+</ul>
+<p><b>Chapter 10, Recurrent Neural Networks</b> (new).  The chapter starts from the
+section on Hopfield neural networks of Chapter 3 of revision 1.3 and its
+exercises.  New are the non-Euclidean contractivity of Hopfield and
+firing-rate networks (Theorem 10.6), the Euclidean contractivity
+certificates via the Lur'e form and their relations (Theorems 10.12 and
+10.13), and the applications to sparse reconstruction, reservoir computing,
+and system identification (Section 10.5, Theorems 10.14, 10.17, and 10.20).
+</p>
+<p>New exercises in Chapter 10:
+</p>
+<ul>
+<li><p>E10.1 Activation functions as proximal operators
+</p>
+</li>
+<li><p>E10.2 Firing-rate networks as proximal gradient dynamics
+</p>
+</li>
+<li><p>E10.5 Activation functions with unbounded slope
+</p>
+</li>
+<li><p>E10.6 Three further network models
+</p>
+</li>
+<li><p>E10.10 Relations among the certificates and duality
+</p>
+</li>
+<li><p>E10.11 Discrete-time certificates and Schur diagonal stability
+</p>
+</li>
+<li><p>E10.12 Certificates, contractivity and diagonal stability
+</p>
+</li>
+<li><p>E10.13 Worst-case vertices and minimal synaptic corrections
+</p>
+</li>
+<li><p>E10.14 Interconnections of firing-rate networks
+</p>
+</li>
+<li><p>E10.15 Identical firing-rate networks on a graph
+</p>
+</li>
+<li><p>E10.16 The Euclidean rate on a fixed support
+</p>
+</li>
+<li><p>E10.17 Exponential convergence to a unique minimizer
+</p>
+</li>
+<li><p>E10.18 The spectral radius does not certify the echo state property
+</p>
+</li>
+<li><p>E10.19 Deep reservoirs
+</p>
+</li>
+<li><p>E10.20 Generalized synchronization
+</p>
+</li>
+</ul>
+<p><b>Chapter 11, Semicontracting Systems</b> (Chapter 5 of revision 1.3).  New are
+Section 11.5, on the duality of projection and distance seminorms (Theorem
+11.18), and Section 11.6, which extends the averaging example of revision
+1.3 to Markov chains.
+</p>
+<p>New exercises in Chapter 11:
+</p>
+<ul>
+<li><p>E11.7 Contraction on conserved affine subspaces
+</p>
+</li>
+<li><p>E11.10 One-step and multistep contraction
+</p>
+</li>
+<li><p>E11.11 Data processing inequalities for Markov chains
+</p>
+</li>
+<li><p>E11.16 Synchronization by the Dobrushin diameter estimate
+</p>
+</li>
+<li><p>E11.17 Nonidentical diffusively-coupled systems
+</p>
+</li>
+<li><p>E11.18 Infinitesimal pseudocontraction without global incremental
+exponential stability
+</p>
+</li>
+<li><p>E11.19 Infinitesimal pseudocontraction with inputs
+</p>
+</li>
+<li><p>E11.20 Network epidemic model: Contraction below and pseudocontraction
+above the epidemic threshold
+</p>
+</li>
+</ul>
+<p><b>Chapter 12, Stochastic Systems</b> (Chapter 6 of revision 1.3, retitled from
+Contractivity in Stochastic Systems).
+</p>
+<p>New exercises in Chapter 12:
+</p>
+<ul>
+<li><p>E12.2 Dynkin's formula
+</p>
+</li>
+<li><p>E12.3 Moments and stationary distribution of the Ornstein&ndash;Uhlenbeck
+process
+</p>
+</li>
+<li><p>E12.4 Mean-square contraction of the Euler&ndash;Maruyama scheme
+</p>
+</li>
+<li><p>E12.5 Mean-square stochastic approximation
+</p>
+</li>
+<li><p>E12.6 Comparison for Itô processes and random inputs
+</p>
+</li>
+<li><p>E12.7 Incremental mean-square contractivity of a Markov jump linear system
+</p>
+</li>
+<li><p>E12.9 Wasserstein distances on the line
+</p>
+</li>
+<li><p>E12.10 Contraction with state-dependent dispersion
+</p>
+</li>
+</ul>
+<p><b>Appendix A, Linear Network Systems</b> (Appendix B of revision 1.3).
 </p>
 <p><a href="index.html">Back to the book page</a>
 </p>
 <div id="footer">
 <div id="footer-text">
-Page generated 2026-12-25 16:27:36 HST, by <a href="https://github.com/wsshin/jemdoc_mathjax">jemdoc+MathJax</a>.
+Page generated 2026-12-25 22:13:05 HST, by <a href="https://github.com/wsshin/jemdoc_mathjax">jemdoc+MathJax</a>.
 </div>
 </div>
 </main>
