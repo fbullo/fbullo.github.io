@@ -38,6 +38,7 @@ k = tt >= 0; ax[0].plot(tt[k], trace[k], color=BLUE, linewidth=1.1)
 ax[0].vlines(times[who == one], 1, 1.8, color=ORANGE, linewidth=1.1)
 ax[0].axhline(1, color=GRAY, linewidth=0.7, linestyle="--"); ax[0].set_yticks([0, 1]); ax[0].set_ylim(-0.1, 1.9)
 ax[0].set_ylabel("one neuron:\npotential")
+ax[0].text(357, 1.44, "prototypical\nintegrate-and-fire neuron", ha="center", va="center", linespacing=1.1)
 for r in range(40):
     s = times[who == r]; ax[1].vlines(s, r + 0.6, r + 1.4, color=ORANGE, linewidth=0.8)
 ax[1].set_ylim(0, 41); ax[1].set_yticks([1, 20, 40]); ax[1].set_ylabel("40 neurons:\nspike times")
