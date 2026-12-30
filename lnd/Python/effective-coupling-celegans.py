@@ -7,6 +7,7 @@ Nature 623:406-414, 2023.  Copy the folder raw_extracted_data of https://osf.io/
 aconnectome_witvliet_2020_7.csv, aconnectome_witvliet_2020_8.csv of https://github.com/francescorandi/wormneuroatlas (folder
 wormneuroatlas/data) into DATA/raw_extracted_data and DATA/wiring.
 Model: x(k+1) = A x(k) + noise in time bins of 2 s, w_ij = a_ij/(1 - a_ii) for i different from j, w_ii = 0.
+The response of i to j over all paths of the network is the entry (i,j) of the inverse of I - W.
 Output: effective-coupling-celegans.pdf, written beside this script, and the numbers quoted in the book on the terminal."""
 import os, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -76,9 +77,10 @@ for _ in range(200):
     p = rng.permutation(REC); a, b = p[:REC//2], p[REC//2:]
     (A, W, C, O), (_, V, _, _), F, G = fit(a), fit(b), response(a), response(b); splits.append((W, V, G))
     rows.append([corr(W, V), corr(W, G), corr(C, G), corr(F, G), corr(W - W.T, G - G.T, up), corr(F - F.T, G - G.T, up)]
-                + [f(X, M, b, lag) for M, lag in ((M1, 1), (M5, 5), (M10, 10)) for f, X in ((r2, O), (r2, A))])
+                + [corr(np.linalg.inv(np.eye(n) - W), G)] + [f(X, M, b, lag) for M, lag in ((M1, 1), (M5, 5), (M10, 10)) for f, X in ((r2, O), (r2, A))])
 rows = np.array(rows); names = ["W, half against half", "W predicts the responses", "correlation matrix predicts the responses", "responses, half against half",
-         "antisymmetric part: W predicts the responses", "antisymmetric part: responses, half against half", "R2 2 s own past", "R2 2 s W", "R2 10 s own past", "R2 10 s W", "R2 20 s own past", "R2 20 s W"]
+         "antisymmetric part: W predicts the responses", "antisymmetric part: responses, half against half",
+         "all paths: inverse of I - W predicts the responses", "R2 2 s own past", "R2 2 s W", "R2 10 s own past", "R2 10 s W", "R2 20 s own past", "R2 20 s W"]
 for name, v, s in zip(names, rows.mean(0), rows.std(0)): print("%-52s %.3f  (sd over splits %.3f)" % (name, v, s))
 A, W, C, _ = fit(np.arange(REC)); Wh = (W + W.T)/2
 print("norm %.2f  symmetric share %.3f  tau (s) %.1f to %.1f  largest eigenvalue of the symmetric part %.2f" % (np.linalg.norm(W, 2), (Wh**2).sum()/(W**2).sum(), (2/(1 - np.diag(A))).min(), (2/(1 - np.diag(A))).max(), np.linalg.eigvalsh(Wh)[-1]))

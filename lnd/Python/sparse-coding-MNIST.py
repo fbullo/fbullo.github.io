@@ -6,7 +6,7 @@ from sklearn.decomposition import MiniBatchDictionaryLearning
 plt.rcParams.update({"text.usetex": True, "font.family": "serif", "font.serif": ["Computer Modern Roman"] })
 
 # Load MNIST dataset
-mnist = fetch_openml('mnist_784', version=1, as_frame=False)
+mnist = fetch_openml('mnist_784', version=1, as_frame=False, parser='liac-arff')
 X_train = mnist.data.astype(np.float32) / 255.0  # Normalize pixel values to [0,1]
 
 # Define image parameters
@@ -30,18 +30,18 @@ for key in quadrants:
 
 # Dictionary Learning Parameters
 n_components = 64  # Number of dictionary elements per quadrant
-n_iter = 500  # Number of iterations
+max_iter = 2  # Number of passes over the images
 alpha = 1  # Regularization parameter
 random_state = 42
 
 # Train a dictionary learning model for the full image
-dict_learner_full = MiniBatchDictionaryLearning(n_components=n_components, alpha=alpha, n_iter=n_iter, random_state=random_state)
+dict_learner_full = MiniBatchDictionaryLearning(n_components=n_components, alpha=alpha, max_iter=max_iter, random_state=random_state)
 dictionary_full = dict_learner_full.fit(X_train).components_
 
 # Train separate dictionary learning models for each quadrant
 dictionaries = {}
 for key in quadrants:
-    dict_learner = MiniBatchDictionaryLearning(n_components=n_components, alpha=alpha, n_iter=n_iter, random_state=random_state)
+    dict_learner = MiniBatchDictionaryLearning(n_components=n_components, alpha=alpha, max_iter=max_iter, random_state=random_state)
     dictionaries[key] = dict_learner.fit(quadrants[key]).components_  # Learned dictionary
 
 # Visualize the learned dictionary for full images
