@@ -84,6 +84,12 @@ rows = np.array(rows); names = ["W, half against half", "W predicts the response
 for name, v, s in zip(names, rows.mean(0), rows.std(0)): print("%-52s %.3f  (sd over splits %.3f)" % (name, v, s))
 A, W, C, _ = fit(np.arange(REC)); Wh = (W + W.T)/2
 print("norm %.2f  symmetric share %.3f  tau (s) %.1f to %.1f  largest eigenvalue of the symmetric part %.2f" % (np.linalg.norm(W, 2), (Wh**2).sum()/(W**2).sum(), (2/(1 - np.diag(A))).min(), (2/(1 - np.diag(A))).max(), np.linalg.eigvalsh(Wh)[-1]))
+# stability of tau_i dx_i/dt = -x_i + sum_j w_ij x_j (Chapter 2, "The worm C. elegans"): margins with P = I and P = diag(tau)
+sym = lambda X: np.linalg.eigvalsh((X + X.T)/2)[-1]; tau = 2/(1 - np.diag(A)); B = np.sqrt(tau)
+print("stability: margin 1 - lambda_max(sym W) = %.3f  spectral radius of |W| = %.3f  rate for P = diag(tau): %.4f 1/s, 1/(2 max tau) = %.4f 1/s"
+      % (1 - sym(W), np.abs(np.linalg.eigvals(np.abs(W))).max(), -sym((W - np.eye(n))/np.outer(B, B)), 0.5/tau.max()))
+half = np.array([[1 - sym(X), np.abs(np.linalg.eigvals(np.abs(X))).max(), np.linalg.norm(X - Y, 2)] for X, Y, _ in splits])
+print("stability, 200 halves: margin %.3f to %.3f, spectral radius of |W| %.3f to %.3f, norm of the difference between two halves %.3f to %.3f" % (*half[:, 0].take([half[:, 0].argmin(), half[:, 0].argmax()]), half[:, 1].min(), half[:, 1].max(), half[:, 2].min(), half[:, 2].max()))
 print("stimulations of the ten classes:", int(sum(len(e) for _, e in data)), " recordings with at least two classes:", sum(np.isfinite(Z).any(0).sum() > 1 for Z, _ in data))
 
 wire = {t: np.zeros((n, n), bool) for t in ("electrical", "chemical")}   # wire[i, j]: a synapse from j to i in at least one table
