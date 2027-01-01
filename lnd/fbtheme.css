@@ -1,0 +1,371 @@
+/* fbtheme.css: the look of all of Francesco Bullo's web sites (home page,
+   books, publications, courses, workshops).
+
+   Edit this file in ~/lib/web.  The other copies are made by "make" in the
+   folder of each site, and "make pub" there puts a change online.
+
+   Each site sets its accent colour in its own small mysite.css, loaded
+   after this file:
+       :root { --accent: #8a4510; }
+   Every accent must have contrast >= 4.5:1 on white and on its 7% tint.
+
+   Accessibility (WCAG 2.1 AA), kept from the 2026-10-14 template:
+   text contrast >= 4.5:1, links in text underlined, visible focus,
+   skip link, reflow without horizontal scrolling at 320 px. */
+
+:root {
+  --accent: #1f4e8c;
+  --accent-soft: color-mix(in srgb, var(--accent) 7%, white);
+  --text: #1f2328;            /* 15.8:1 on white */
+  --muted: #57606a;           /* 6.4:1 on white, 6.0:1 on --bg-soft */
+  --rule: #d8dee4;
+  --bg: #ffffff;
+  --bg-soft: #f6f8fa;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --measure: 42rem;           /* about 83 characters per line (measured) */
+}
+
+/* ---------- Page ---------- */
+
+html { font-size: 106.25%; -webkit-text-size-adjust: 100%; }   /* 17 px */
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+.layout {
+  display: flex;
+  align-items: flex-start;
+  max-width: 78rem;
+  margin: 0 auto;
+}
+
+main {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: var(--measure);
+  padding: 2.5rem 2.75rem 3rem;
+  overflow-wrap: break-word;
+}
+
+/* The line beside the menu, as long as the page. */
+.layout > main { box-sizing: border-box; min-height: 100vh; border-left: 1px solid var(--rule); max-width: calc(var(--measure) + 5.5rem); }
+
+/* Pages without a menu (the book pages): one centred column. */
+body > main { margin: 0 auto; }
+
+/* ---------- Menu ---------- */
+
+#layout-menu {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  min-width: 14rem;
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 2.5rem 1.25rem 2rem 1.75rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+div.menu-category {
+  margin: 1.5rem 0 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+div.menu-category:first-of-type { margin-top: 0; }
+
+/* The menu sits in <details>: open on wide screens, a button on phones. */
+details.menu > summary {
+  display: block;
+  width: max-content;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--bg);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+details.menu > summary::-webkit-details-marker { display: none; }
+details.menu > summary::after {               /* chevron, not read aloud */
+  content: "";
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin-left: 0.6em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.2em) rotate(45deg);
+}
+details.menu[open] > summary::after { transform: translateY(0.05em) rotate(-135deg); }
+details.menu[open] > summary { margin-bottom: 0.75rem; }
+details.menu > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (min-width: 52.01rem) {
+  details.menu[open] > summary { display: none; }
+}
+
+div.menu-item { padding: 0; text-indent: 0; }
+
+#layout-menu a {
+  display: block;
+  margin: 0 0 1px -0.65rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  color: var(--text);
+  text-decoration: none;
+}
+#layout-menu a:hover { background: var(--accent-soft); color: var(--accent); }
+#layout-menu a.current {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* ---------- Titles and headings ---------- */
+
+div#toptitle {
+  position: relative;
+  margin: 0 0 2rem;
+  padding: 0 0 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+div#toptitle::after {                       /* short accent bar */
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 4.5rem;
+  height: 3px;
+  background: var(--accent);
+}
+div#toptitle h1 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--serif);
+  font-size: 2.35rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+/* Titles of three or more lines (course pages): smaller. */
+div#toptitle h1:has(br:not(:last-child)) { font-size: 1.65rem; line-height: 1.3; }
+div#subtitle { margin-top: 0.4rem; color: var(--muted); font-size: 1.05rem; }
+
+h1, h2, h3 { border: 0; padding: 0; line-height: 1.25; text-wrap: balance; }
+h1 { font-family: var(--serif); font-size: 2rem; margin: 2rem 0 1rem; }
+h2 {
+  margin: 2.6rem 0 0.9rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+h3 { margin: 1.8rem 0 0.5rem; font-size: 1.12rem; font-weight: 650; color: var(--text); }
+h2 + h3 { margin-top: 1rem; }
+
+/* ---------- Text ---------- */
+
+p { margin: 0 0 0.9rem; }
+em { font-style: italic; }
+strong, b { font-weight: 650; }
+
+ul, ol { margin: 0.3rem 0 1.1rem; padding-left: 1.4rem; }
+li { margin: 0.25rem 0; }
+li::marker { color: var(--accent); }
+ul { list-style-type: disc; }
+ol ol { list-style-type: lower-alpha; }
+li p, dd p { margin-bottom: 0.3rem; }
+dl { margin: 0.5rem 0 1rem; }
+dt { margin-top: 0.6rem; font-weight: 600; }
+dd { margin-left: 1.4rem; }
+
+/* Links: accent colour plus an underline (not colour alone). */
+a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+pre, tt, code { font-family: var(--mono); font-size: 0.86em; }
+tt { color: inherit; }
+pre { margin: 0; white-space: pre-wrap; line-height: 1.5; }
+
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
+
+/* ---------- Images ---------- */
+
+img { border: 0; max-width: 100%; height: auto; }
+iframe { border: 0; max-width: 100%; }
+
+/* {}{img_left}{...}: picture beside text. */
+table.imgtable { border-collapse: separate; border-spacing: 0; margin: 0 0 1.75rem; }
+table.imgtable td { vertical-align: top; padding: 0 1.75rem 0 0; }
+table.imgtable td:last-child { padding-right: 0; }
+table.imgtable img {
+  display: block;
+  max-width: none;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+table.imgtable h3 { margin: 0 0 0.5rem; }
+table.imgtable p:last-child { margin-bottom: 0; }
+
+/* A picture with no text beside it (banner, map): as wide as the column. */
+table.imgtable:has(td:last-child:empty),
+table.imgtable:has(td:last-child:empty) :is(tbody, tr, td:first-child) { display: block; }
+table.imgtable td:last-child:empty { display: none; }
+table.imgtable:has(td:last-child:empty) td:first-child { padding: 0; font-size: 0; }
+table.imgtable:has(td:last-child:empty) img { max-width: 100%; height: auto; }
+
+/* The first picture block under the title becomes a header card. */
+div#toptitle + table.imgtable:not(:has(td:last-child:empty)) {
+  width: 100%;
+  background: var(--accent-soft);
+  border-radius: 12px;
+}
+div#toptitle + table.imgtable:not(:has(td:last-child:empty)) td { padding: 1.5rem 0 1.5rem 1.5rem; }
+div#toptitle + table.imgtable:not(:has(td:last-child:empty)) td:last-child { padding-right: 1.5rem; }
+div#toptitle + table.imgtable:not(:has(td:last-child:empty)) img { max-width: 15rem; height: auto; }
+
+/* ---------- Boxes (~~~ blocks) ---------- */
+
+div.infoblock, div.codeblock { margin: 1.5rem 0; }
+div.blocktitle { margin: 0 0 0.35rem; font-size: 0.95rem; font-weight: 650; color: var(--accent); }
+div.blockcontent { border: 0; padding: 0; }
+div.infoblock > div.blockcontent {
+  padding: 0.9rem 1.15rem;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+}
+div.infoblock > div.blockcontent > :last-child { margin-bottom: 0; }
+div.codeblock > div.blockcontent {
+  padding: 0.9rem 1.15rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+/* ---------- Card grid (optional markup, see index.jemdoc) ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 1.5rem 1.25rem;
+  margin: 1rem 0 2rem;
+}
+.card { display: flex; flex-direction: column; gap: 0.25rem; color: var(--text); text-decoration: none; font-size: 0.88rem; line-height: 1.35; }
+.card img {
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.cards.wide .card img { aspect-ratio: 1 / 1; object-fit: contain; background: var(--bg); border: 1px solid var(--rule); box-shadow: none; }
+.card-title { font-weight: 650; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.card-meta { color: var(--muted); }
+.card:hover img { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 12px 28px rgba(0, 0, 0, 0.16); }
+.card:hover .card-title { text-decoration-thickness: 2px; }
+.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+
+/* ---------- Plain tables ({}{table}{name} blocks) ---------- */
+
+table:not([class], [id], [style]) { border-collapse: collapse; margin: 1rem 0 1.75rem; }
+table:not([class], [id], [style]) td { padding: 0.25rem 1.25rem 0.25rem 0; vertical-align: top; }
+
+/* ---------- Table of editions (CTDS revisions page) ---------- */
+
+table#editions { border-collapse: collapse; margin: 1rem 0 1.75rem; font-size: 0.92rem; line-height: 1.45; }
+table#editions td { padding: 0.5rem 1rem 0.5rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+
+/* ---------- Footer ---------- */
+
+div#footer { margin-top: 3.5rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.85rem; }
+div#footer a { color: var(--muted); }
+div#footer-text { float: none; }
+
+/* ---------- Skip link ---------- */
+
+.skip-link { position: absolute; left: -9999px; top: 0; }
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 10;
+  padding: 0.4rem 0.75rem;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+}
+
+/* ---------- Narrow screens and high zoom (WCAG 1.4.10) ---------- */
+
+@media (max-width: 52rem) {
+  .layout { flex-direction: column; align-items: stretch; }
+  #layout-menu {
+    position: static;
+    max-height: none;
+    min-width: 0;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--bg-soft);
+  }
+  #layout-menu br { display: none; }          /* the \n breaks in MENU */
+  div.menu-category { margin: 0.7rem 0 0.3rem; }
+  div.menu-item { display: inline-block; }
+  #layout-menu a {
+    display: inline-block;
+    margin: 0 0.2rem 0.3rem 0;
+    padding: 0.25rem 0.6rem;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+  }
+  #layout-menu a.current { box-shadow: none; border-color: var(--accent); }
+  main, .layout > main { max-width: none; min-height: 0; padding: 1.5rem 1rem 2rem; border-left: 0; }
+  div#toptitle h1 { font-size: 1.85rem; }
+  div#toptitle h1:has(br:not(:last-child)) { font-size: 1.45rem; }
+}
+
+@media (max-width: 36rem) {
+  table.imgtable, table.imgtable tbody, table.imgtable tr, table.imgtable td { display: block; }
+  table.imgtable td { padding: 0 0 1rem; }
+  div#toptitle + table.imgtable:not(:has(td:last-child:empty)) td { padding: 1.25rem 1.25rem 0; }
+  div#toptitle + table.imgtable:not(:has(td:last-child:empty)) td:last-child { padding-bottom: 1.25rem; }
+  table.imgtable img { max-width: 100%; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; }
+  table#editions, table#editions tbody, table#editions tr { display: block; }
+  table#editions tr { padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+  table#editions tr.r1 { display: none; }
+  table#editions td { display: inline-block; white-space: nowrap; padding: 0 0.55rem 0 0; border: 0; }
+  table#editions td.c1 { font-weight: 700; }
+  table#editions td.c3::after { content: "pages"; }
+  table#editions td.c4::after { content: "exercises"; }
+  table#editions td.c5 { display: block; white-space: normal; padding: 0.15rem 0 0; }
+}
+
+/* ---------- Print ---------- */
+
+@media print {
+  #layout-menu, .skip-link { display: none; }
+  main, .layout > main { max-width: none; min-height: 0; padding: 0; border-left: 0; }
+  div#toptitle + table.imgtable:not(:has(td:last-child:empty)) { background: none; }
+  a { color: inherit; }
+}
