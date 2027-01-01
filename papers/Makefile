@@ -54,6 +54,8 @@ html: Makefile $(FBbibfile)
 # Pages serves charset=utf-8, so accented letters showed as U+FFFD: convert to UTF-8 (2026-11-13)
 # the same script turns the LaTeX left in the text, \url{...}, $...$ and --, into links, HTML and dashes (2026-12-25)
 	/Users/bullo/bin/bibtex2html-utf8 *.html */*.html Biblio/*.bib
+# the menu of the home page, on every publications page (2027-01-01)
+	/Users/bullo/bin/bibtex2html-menu ../index.html *.html */*.html
 # stage new pages (new co-authors, keywords, years): "git commit -a" commits only
 # files git already tracks, so new pages were never published (404 until 2026-10-15)
 	if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then git add -A -- . ':!.DS_Store' ':!**/.DS_Store'; fi

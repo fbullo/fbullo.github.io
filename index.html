@@ -4,42 +4,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<link rel="stylesheet" href="fbtheme.css" type="text/css" />
 <link rel="stylesheet" href="mysite.css" type="text/css" />
-<style>
-  /* Layout without a table: the menu beside the content, or above it on
-     narrow screens and at high zoom (WCAG 1.4.10 reflow). */
-  body { padding: 0 8px; }
-  .layout { display: flex; align-items: flex-start; gap: 0.5em; }
-  .layout > nav { flex: 0 0 auto; }
-  .layout > main { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-  pre { white-space: pre-wrap; }
-  @media (max-width: 40em) {
-    .layout { flex-direction: column; align-items: stretch; }
-    .layout > nav { white-space: normal; }
-    .layout > main { padding-left: 0; padding-right: 0; }
-  }
-  /* Links differ from text by more than colour (WCAG 1.4.1). */
-  main a, main a > tt { text-decoration: underline; }
-  a:hover { border-bottom: none; text-decoration-thickness: 2px; }
-  /* Visible keyboard focus (WCAG 2.4.7). */
-  a:focus-visible { outline: 2px solid #7E0A1B; outline-offset: 2px; }
-  /* Skip link, visible only when focused (WCAG 2.4.1). */
-  .skip-link { position: absolute; left: -9999px; }
-  .skip-link:focus { position: static; display: inline-block; padding: 0.3em; }
-  /* Contrast of at least 4.5:1 for text (WCAG 1.4.3). */
-  div.blocktitle { color: #3366B8; }
-  div#footer, div#footer a { color: #595959; }
-  /* This site's blue #3871C0 is 4.45:1 on the grey menu and boxes. */
-  a, a > tt, #layout-menu a:link, #layout-menu a:visited,
-  #layout-menu a.current:link, #layout-menu a.current:visited { color: #3366B8; }
-  a:focus-visible { outline-color: #3366B8; }
-</style>
 <title>Professor Francesco Bullo </title>
 </head>
 <body>
 <a class="skip-link" href="#layout-content">Skip to main content</a>
 <div class="layout">
 <nav id="layout-menu" aria-label="Site menu">
+<details class="menu" open>
+<summary>Menu</summary>
 <div class="menu-category">Francesco Bullo</div>
 <div class="menu-item"><a href="https://fbullo.github.io/index.html" class="current" aria-current="page">Home</a></div>
 <div class="menu-item"><a href="https://fbullo.github.io/contact.html">Contact&nbsp;Info</a></div>
@@ -48,23 +22,34 @@
 <div class="menu-item"><a href="https://fbullo.github.io/group.html">Research&nbsp;Group</a></div>
 <div class="menu-item"><a href="https://fbullo.github.io/papers/index.html">Publications</a></div>
 <div class="menu-item"><a href="https://fbullo.github.io/talks.html">Talks</a></div>
-<div class="menu-item"><a href="https://fbullo.github.io/msg-prospective.html">For&nbsp;Prospective&nbsp;<br /> Students</a></div>
+<div class="menu-item"><a href="https://fbullo.github.io/msg-prospective.html">For&nbsp;Prospective<br /> Students</a></div>
 <div class="menu-category">Teaching</div>
 <div class="menu-item"><a href="https://motion.me.ucsb.edu/ME225NN-Winter2027">ME&nbsp;225NN&nbsp;Winter&rsquo;27</a></div>
 <div class="menu-category">Books</div>
 <div class="menu-item"><a href="https://fbullo.github.io/books.html">(All&nbsp;books&nbsp;and&nbsp;notes)</a></div>
-<div class="menu-item"><a href="https://fbullo.github.io/ctds">Contraction&nbsp;Theory&nbsp;<br /> for&nbsp;Dynamical&nbsp;Systems.</a></div>
-<div class="menu-item"><a href="https://fbullo.github.io/lns">Lectures&nbsp;on&nbsp;<br /> Network&nbsp;Systems.</a></div>
+<div class="menu-item"><a href="https://fbullo.github.io/ctds">Contraction&nbsp;Theory<br /> for&nbsp;Dynamical&nbsp;Systems.</a></div>
+<div class="menu-item"><a href="https://fbullo.github.io/lns">Lectures&nbsp;on<br /> Network&nbsp;Systems.</a></div>
 <div class="menu-item"><a href="https://fbullo.github.io/dcrn">Distributed&nbsp;Control<br /> of&nbsp;Robotic&nbsp;Networks.</a></div>
 <div class="menu-item"><a href="https://fbullo.github.io/gcms">Geometric&nbsp;Control&nbsp;of<br /> Mechanical&nbsp;Systems.</a></div>
 <div class="menu-category">Course Notes</div>
 <div class="menu-item"><a href="https://fbullo.github.io/lds">Lectures&nbsp;on&nbsp;Dynamical&nbsp;Systems.</a></div>
 <div class="menu-item"><a href="https://fbullo.github.io/lrpk">Lectures&nbsp;on&nbsp;Robotic<br /> Planning&nbsp;&amp;&nbsp;Kinematics.</a></div>
 <div class="menu-item"><a href="https://fbullo.github.io/lnd">Lectures&nbsp;on&nbsp;Neural&nbsp;Dynamics.</a></div>
+</details>
 </nav>
+<script>
+  /* Phones: the menu starts closed. Without JavaScript it stays open. */
+  (function () {
+    var d = document.querySelector('details.menu');
+    var mq = window.matchMedia('(max-width: 52rem)');
+    function sync() { d.open = !mq.matches; }
+    sync();
+    if (mq.addEventListener) mq.addEventListener('change', sync);
+  })();
+</script>
 <main id="layout-content">
 <div id="toptitle">
-<h1>Professor Francesco Bullo<br /></h1>
+<h1>Professor Francesco&nbsp;Bullo<br /></h1>
 </div>
 <table class="imgtable"><tr><td>
 <img src="images/fb-21oct26-small.jpg" alt="Photo of Francesco Bullo" width="175px" />&nbsp;</td>
@@ -126,104 +111,52 @@ a Nature Communications paper on social balance theory<br />
 <h2>Selected publications</h2>
 
 
-<table style="width: 100%; border: 0;">
-<tr>
-  <td style="width: 25%">
-    <a href="https://fbullo.github.io/gcms/">
-      <img alt="GCMS Cover Page" src="images/cover-gcms.jpg" height=250 border="1">
-    </a>
-  </td>
-  <td style="width: 25%">
-    <a href="https://fbullo.github.io/dcrn/">
-      <img alt="DCRN Cover Page" src="images/cover-dcrn.jpg" height=250 border="1">
-    </a>
-  </td>
-  <td style="width: 25%">
-    <a href="lns">
-      <img alt="LNS Cover Page" src="images/cover-lns.jpg" height=250 border="1">
-    </a>
-  </td>
-  <td style="width: 25%">
-    <a href="ctds">
-      <img alt="CTDS Cover Page" src="images/cover-ctds.jpg" height=250 border="1">
-    </a>
-  </td>
-</tr>
-<tr>
-  <td>
-    <small>
-      <a href="gcms/"><em>Geometric Control of Mechanical Systems</em></a>, 2004
-    </small>
-  </td>
-  <td>
-    <small>
-      <a href="dcrn/"><em>Distributed Control of Robotic Networks</em></a>, 2009
-    </small>
-  </td>
-  <td>
-    <small>
-      <a href="lns"><em>Lectures on Network Systems</em></a>, rev 1.7, Apr 2024. Book and slides: free download
-    </small>
-  </td>
-  <td>
-    <small>
-      <a href="ctds"><em>Contraction Theory for Dynamical Systems</em></a>, rev 2.0, Jan 2027. Book and slides: free download
-    </small>
-  </td>
-</tr>
-</table>
+<div class="cards">
+<a class="card" href="https://fbullo.github.io/gcms/">
+  <img alt="" src="images/cover-gcms.jpg" />
+  <span class="card-title">Geometric Control of Mechanical Systems</span>
+  <span class="card-meta">2004</span>
+</a>
+<a class="card" href="https://fbullo.github.io/dcrn/">
+  <img alt="" src="images/cover-dcrn.jpg" />
+  <span class="card-title">Distributed Control of Robotic Networks</span>
+  <span class="card-meta">2009</span>
+</a>
+<a class="card" href="lns">
+  <img alt="" src="images/cover-lns.jpg" />
+  <span class="card-title">Lectures on Network Systems</span>
+  <span class="card-meta">rev 1.7, Apr 2024. Book and slides: free download</span>
+</a>
+<a class="card" href="ctds">
+  <img alt="" src="images/cover-ctds.jpg" />
+  <span class="card-title">Contraction Theory for Dynamical Systems</span>
+  <span class="card-meta">rev 2.0, Jan 2027. Book and slides: free download</span>
+</a>
+</div>
 
 
-<table style="width: 100%; border: 0;">
-<tr>
-  <td style="width: 25%">
-    <a href="https://arxiv.org/abs/2311.03821">
-      <img alt="Positive Competitive Networks" src="images/cover-2023a.png" height=250 border="1">
-    </a>
-  </td>
-  <td style="width: 25%">
-    <a href="https://ieeexplore.ieee.org/document/11021386">
-      <img alt="Time-Varying Convex Optimization" src="images/cover-2023f.png" height=250 border="1">
-    </a>
-  </td>
-  <td style="width: 25%">
-    <a href="https://ieeexplore.ieee.org/document/10616158">
-      <img alt="Perspectives on Contractivity" src="images/cover-2024g.png" height=250 border="1">
-    </a>
-  </td>
-  <td style="width: 25%">
-  <a href="https://www.science.org/doi/10.1126/sciadv.adu6991">
-      <img alt="Memory Retrieval in Hopfield Networks" src="images/cover-2023k.png" height=250 border="1">
-    </a>
-  </td>
-</tr>
-<tr>
-  <td>
-      <small>
-      Positive Competitive Networks for Sparse Reconstruction, <em>Neural Computation</em>, 2024,
-      <a href="https://arxiv.org/abs/2311.03821">(arXiv)</a>
-    </small>
-  </td>
-  <td>
-    <small>
-      Time-Varying Convex Optimization: A Contraction and Equilibrium Tracking Approach, <em>IEEE TAC</em>, 2025,
-      <a href="https://ieeexplore.ieee.org/document/11021386">(url)</a>
-    </small>
-  </td>
-  <td>
-    <small>
-    Perspectives on Contractivity in Control, Optimization and Learning, <em>IEEE Control Systems Letters</em>, 2024,
-      <a href="https://ieeexplore.ieee.org/document/10616158">(url)</a>
-    </small>
-  </td>
-  <td>
-    <small>
-      Stimulus-Driven Dynamics for Robust Memory Retrieval in Hopfield Networks, <em>Science Advances</em>, 2025,
-      <a href="https://doi.org/10.1126/sciadv.adu6991">(doi)</a>
-    </small>
-  </td>
-</tr>
-</table>
+<div class="cards wide">
+<a class="card" href="https://arxiv.org/abs/2311.03821">
+  <img alt="" src="images/cover-2023a.png" />
+  <span class="card-title">Positive Competitive Networks for Sparse Reconstruction</span>
+  <span class="card-meta"><em>Neural Computation</em>, 2024</span>
+</a>
+<a class="card" href="https://ieeexplore.ieee.org/document/11021386">
+  <img alt="" src="images/cover-2023f.png" />
+  <span class="card-title">Time-Varying Convex Optimization: A Contraction and Equilibrium Tracking Approach</span>
+  <span class="card-meta"><em>IEEE TAC</em>, 2025</span>
+</a>
+<a class="card" href="https://ieeexplore.ieee.org/document/10616158">
+  <img alt="" src="images/cover-2024g.png" />
+  <span class="card-title">Perspectives on Contractivity in Control, Optimization and Learning</span>
+  <span class="card-meta"><em>IEEE Control Systems Letters</em>, 2024</span>
+</a>
+<a class="card" href="https://www.science.org/doi/10.1126/sciadv.adu6991">
+  <img alt="" src="images/cover-2023k.png" />
+  <span class="card-title">Stimulus-Driven Dynamics for Robust Memory Retrieval in Hopfield Networks</span>
+  <span class="card-meta"><em>Science Advances</em>, 2025</span>
+</a>
+</div>
 
 
 <h2>Academic news</h2>

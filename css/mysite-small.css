@@ -1,334 +1,82 @@
-body {
-	background: white;
-	font-family: Verdana, sans-serif;
-	padding-bottom: 8px;
-	margin: 10;
-	font-size: 13px; 
+/* The publications pages (papers/), which bibtex2html writes without classes.
+   Their look is the one of the home page: the theme and its colour come first,
+   then what these pages need on top of it.
+
+   Edit this file in ~/lib/web.  "make pub" in ~/Admin-Yearly/Website copies it
+   to css/mysite-small.css of fbullo.github.io, the name that the pages ask for. */
+@import url("../fbtheme.css");
+@import url("../mysite.css");
+
+/* ---------- Title, links back to the index ---------- */
+
+h1.pub-title {
+  position: relative;
+  margin: 0 0 2rem;
+  padding: 0 0 0.9rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 2.35rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+h1.pub-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 4.5rem;
+  height: 3px;
+  background: var(--accent);
+}
+main > br:not(:has(+ hr)) { display: none; }              /* the margins make the space */
+main > a:has(> b) { display: inline-block; margin: 0 0 1.1rem; font-size: 0.8rem; letter-spacing: 0.06em; }
+ol + br + a:has(> b) { margin-top: 1.5rem; }
+
+/* ---------- Index page: links in a row, letters, lists of names ---------- */
+
+main > table { display: block; margin-top: 1rem; margin-bottom: 1.5rem; }
+main > table > tbody { display: flex; flex-wrap: wrap; gap: 0.35rem 1.15rem; }
+main > table tr { display: contents; }
+main > table td { padding: 0; background: none; text-align: left; }
+main > table td:empty { display: none; }
+
+table[cellspacing="4"] > tbody { gap: 0.3rem; }           /* A B C ... */
+table[cellspacing="4"] td { min-width: 2rem; line-height: 2rem; text-align: center; color: var(--muted); }
+table[cellspacing="4"] td a { display: block; border-radius: 6px; background: var(--accent-soft); font-weight: 600; text-decoration: none; }
+table[cellspacing="4"] td a:hover { background: var(--accent); color: var(--bg); }
+
+main > table[cellpadding="3"] > tbody { display: grid; grid-template-columns: 1.5rem repeat(3, minmax(0, 1fr)); gap: 0.4rem 1rem; }
+main > table[cellpadding="3"] td:empty { display: block; }
+table[cellpadding="3"] td:first-child b { font-family: var(--serif); font-size: 1.1rem; color: var(--accent); }
+
+/* ---------- Lists of publications ---------- */
+
+main > ol { padding-left: 2.5rem; font-size: 0.95rem; line-height: 1.55; }
+main > ol > li { margin: 0.8rem 0; }
+main > ol > li::marker { color: var(--muted); }
+li br:has(+ pre) { display: none; }
+li pre {
+  margin: 0.5rem 0 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  overflow-wrap: anywhere;
 }
 
-#layout-menu {
-	background: #f4f4f4;
-	border: 1px solid #dddddd;
-	padding-top: 0.5em;
-	padding-left: 8px;
-	padding-right: 8px;
-	font-size: 1.0em;
-	width: auto;
-	white-space: nowrap;
-}
+/* ---------- End of the page ---------- */
 
-#layout-menu a {
-	line-height: 1.5em;
-	margin-left: 0.5em;
-}
+main > hr { margin: 0.75rem 0; }
+main > hr ~ p { font-size: 0.85rem; color: var(--muted); }
 
-tt {
-	color: #7E0A1B; 
-}
+/* ---------- Phones ---------- */
 
-tt.tthl {
-	color: black;
+@media (max-width: 52rem) {
+  h1.pub-title { font-size: 1.85rem; }
 }
-
-pre, tt {
-	font-family: monospace;
-	font-size: 1em;
+@media (max-width: 36rem) {
+  main > ol { padding-left: 2rem; }
+  main > table[cellpadding="3"] > tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; }
+  main > table[cellpadding="3"] td:first-child { grid-column: 1 / -1; margin-top: 0.5rem; }
+  main > table[cellpadding="3"] td:empty, main > table[cellpadding="3"] td:has(> b:empty) { display: none; }
 }
-
-a, a > tt {
-	color: #7E0A1B;
-	text-decoration: none;
-}
-
-a:hover {
-	border-bottom: 1px gray dotted;
-}
-
-#layout-menu a.current:link, #layout-menu a.current:visited {
-	color: #7E0A1B;
-	border-bottom: 1px gray solid;
-}
-#layout-menu a:link, #layout-menu a:visited, #layout-menu a:hover {
-	color: #7E0A1B;
-	text-decoration: none;
-}
-#layout-menu a:hover {
-	text-decoration: none;
-}
-
-div.menu-category {
-	border-bottom: 1px solid gray;
-	margin-top: 0.8em;
-	padding-top: 0.2em;
-	padding-bottom: 0.1em;
-	font-weight: bold;
-}
-
-div.menu-item {
-	padding-left: 16px;
-	text-indent: -16px;
-}
-
-div#toptitle {
-	padding-bottom: 0.2em;
-	margin-bottom: 1.5em;
-	border-bottom: 3px double gray;
-}
-
-/* Reduce space if we begin the page with a title. */
-div#toptitle + h2, div#toptitle + h3 {
-	margin-top: -0.7em;
-}
-
-div#subtitle {
-	margin-top: 0.0em;
-	margin-bottom: 0.0em;
-	padding-top: 0em;
-	padding-bottom: 0.1em;
-}
-
-#layout-content {
-	padding-top: 0.0em;
-	padding-left: 1.0em;
-	padding-right: 1.0em;
-}
-
-em {
-	font-style: italic;
-}
-
-strong {
-	font-weight: bold;
-}
-
-
-h1, h2, h3 {
-	color: #7E0A1B;
-	margin-top: 0.7em;
-	margin-bottom: 0.3em;
-	padding-bottom: 0.2em;
-	line-height: 1.0;
-	padding-top: 0.5em;
-	border-bottom: 1px solid #aaaaaa;
-}
-
-h1 {
-	font-size: 165%;
-}
-
-h2 {
-	padding-top: 0.8em;
-	font-size: 125%;
-}
-
-h2 + h3 {
-    padding-top: 0.2em;
-}
-
-h3 {
-	font-size: 110%;
-	border-bottom: none;
-}
-
-p {
-	margin-top: 0.0em;
-	margin-bottom: 0.8em;
-	padding: 0;
-	line-height: 1.3;
-}
-
-pre {
-	padding: 0;
-	margin: 0;
-}
-
-div#footer {
-	font-size: small;
-	border-top: 1px solid #c0c0c0;
-	padding-top: 0.1em;
-	margin-top: 4.0em;
-	color: #c0c0c0;
-}
-
-div#footer a {
-	color: #7E0A1B; 
-}
-
-div#footer-text {
-	float: left;
-	padding-bottom: 8px;
-}
-
-ul, ol, dl {
-	margin-top: 0.2em;
-	padding-top: 0;
-	margin-bottom: 0.8em;
-}
-
-dt {
-	margin-top: 0.5em;
-	margin-bottom: 0;
-}
-
-dl {
-	margin-left: 20px;
-}
-
-dd {
-	color: #222222;
-}
-
-dd > *:first-child {
-	margin-top: 0;
-}
-
-ul {
-	list-style-position: outside;
-	list-style-type: square;
-}
-
-p + ul, p + ol {
-	margin-top: -0.5em;
-}
-
-li ul, li ol {
-	margin-top: -0.3em;
-}
-
-ol {
-	list-style-position: outside;
-	list-style-type: decimal;
-}
-
-li p, dd p {
-	margin-bottom: 0.3em;
-}
-
-
-ol ol {
-	list-style-type: lower-alpha;
-}
-
-ol ol ol {
-	list-style-type: lower-roman;
-}
-
-p + div.codeblock {
-	margin-top: -0.6em;
-}
-
-div.codeblock, div.infoblock {
-	margin-right: 0%;
-	margin-top: 1.2em;
-	margin-bottom: 1.3em;
-}
-
-div.blocktitle {
-	font-weight: bold;
-	color: #cd7b62;
-	margin-top: 1.2em;
-	margin-bottom: 0.1em;
-}
-
-div.blockcontent {
-	border: 1px solid silver;
-	padding: 0.3em 0.5em;
-}
-
-div.infoblock > div.blockcontent {
-	background: #f4f4f4;
-}
-
-div.blockcontent p + ul, div.blockcontent p + ol {
-	margin-top: 0.4em;
-}
-
-div.infoblock p {
-	margin-bottom: 0em;
-}
-
-div.infoblock li p, div.infoblock dd p {
-	margin-bottom: 0.5em;
-}
-
-div.infoblock p + p {
-	margin-top: 0.8em;
-}
-
-div.codeblock > div.blockcontent {
-	background: #f6f6f6;
-}
-
-span.pycommand {
-	color: #000070;
-}
-
-span.statement {
-	color: #008800;
-}
-span.builtin {
-	color: #000088;
-}
-span.operator {
-	color: #880000;
-}
-span.error {
-	color: #aa0000;
-}
-span.comment, span.comment > *, span.string, span.string > * {
-	color: #606060;
-}
-
-@media print {
-	#layout-menu { display: none; }
-}
-
-#fwtitle {
-	margin: 2px;
-}
-
-#fwtitle #toptitle {
-	padding-left: 0.5em;
-	margin-bottom: 0.5em;
-}
-
-#layout-content h1:first-child, #layout-content h2:first-child, #layout-content h3:first-child {
-	margin-top: -0.7em;
-}
-
-div#toptitle h1, #layout-content div#toptitle h1 {
-	margin-bottom: 0.0em;
-	padding-bottom: 0.1em;
-	padding-top: 0;
-	margin-top: 0.5em;
-	border-bottom: none;
-}
-
-img {
-    border: none;
-}
-
-img.eq {
-	padding: 0;
-	padding-left: 0.1em;
-	padding-right: 0.1em;
-	margin: 0;
-}
-
-img.eqwl {
-	padding-left: 2em;
-	padding-top: 0.6em;
-	padding-bottom: 0.2em;
-	margin: 0;
-}
-
-/* Accessibility (WCAG 2.1 AA), 2026-10-14, for the pages written by
-   bibtex2html with the template in papers/preface.bib. */
-main a, main a > tt { text-decoration: underline; }  /* not by colour alone */
-a:hover { border-bottom: none; text-decoration-thickness: 2px; }
-a:focus-visible { outline: 2px solid #7E0A1B; outline-offset: 2px; }
-.skip-link { position: absolute; left: -9999px; }
-.skip-link:focus { position: static; display: inline-block; padding: 0.3em; }
-h1.pub-title, h2.pub-subtitle { text-align: center; border-bottom: none; }
-h2.pub-subtitle { background: #eeeeee; padding: 0.4em; font-size: 110%; }
-main { overflow-wrap: anywhere; }

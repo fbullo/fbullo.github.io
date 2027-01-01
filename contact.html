@@ -4,42 +4,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<link rel="stylesheet" href="fbtheme.css" type="text/css" />
 <link rel="stylesheet" href="mysite.css" type="text/css" />
-<style>
-  /* Layout without a table: the menu beside the content, or above it on
-     narrow screens and at high zoom (WCAG 1.4.10 reflow). */
-  body { padding: 0 8px; }
-  .layout { display: flex; align-items: flex-start; gap: 0.5em; }
-  .layout > nav { flex: 0 0 auto; }
-  .layout > main { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-  pre { white-space: pre-wrap; }
-  @media (max-width: 40em) {
-    .layout { flex-direction: column; align-items: stretch; }
-    .layout > nav { white-space: normal; }
-    .layout > main { padding-left: 0; padding-right: 0; }
-  }
-  /* Links differ from text by more than colour (WCAG 1.4.1). */
-  main a, main a > tt { text-decoration: underline; }
-  a:hover { border-bottom: none; text-decoration-thickness: 2px; }
-  /* Visible keyboard focus (WCAG 2.4.7). */
-  a:focus-visible { outline: 2px solid #7E0A1B; outline-offset: 2px; }
-  /* Skip link, visible only when focused (WCAG 2.4.1). */
-  .skip-link { position: absolute; left: -9999px; }
-  .skip-link:focus { position: static; display: inline-block; padding: 0.3em; }
-  /* Contrast of at least 4.5:1 for text (WCAG 1.4.3). */
-  div.blocktitle { color: #3366B8; }
-  div#footer, div#footer a { color: #595959; }
-  /* This site's blue #3871C0 is 4.45:1 on the grey menu and boxes. */
-  a, a > tt, #layout-menu a:link, #layout-menu a:visited,
-  #layout-menu a.current:link, #layout-menu a.current:visited { color: #3366B8; }
-  a:focus-visible { outline-color: #3366B8; }
-</style>
-<title>Professor Francesco Bullo - Biography </title>
+<title>Professor Francesco Bullo - Contact Information </title>
 </head>
 <body>
 <a class="skip-link" href="#layout-content">Skip to main content</a>
 <div class="layout">
 <nav id="layout-menu" aria-label="Site menu">
+<details class="menu" open>
+<summary>Menu</summary>
 <div class="menu-category">Francesco Bullo</div>
 <div class="menu-item"><a href="https://fbullo.github.io/index.html">Home</a></div>
 <div class="menu-item"><a href="https://fbullo.github.io/contact.html" class="current" aria-current="page">Contact&nbsp;Info</a></div>
@@ -48,23 +22,34 @@
 <div class="menu-item"><a href="https://fbullo.github.io/group.html">Research&nbsp;Group</a></div>
 <div class="menu-item"><a href="https://fbullo.github.io/papers/index.html">Publications</a></div>
 <div class="menu-item"><a href="https://fbullo.github.io/talks.html">Talks</a></div>
-<div class="menu-item"><a href="https://fbullo.github.io/msg-prospective.html">For&nbsp;Prospective&nbsp;<br /> Students</a></div>
+<div class="menu-item"><a href="https://fbullo.github.io/msg-prospective.html">For&nbsp;Prospective<br /> Students</a></div>
 <div class="menu-category">Teaching</div>
 <div class="menu-item"><a href="https://motion.me.ucsb.edu/ME225NN-Winter2027">ME&nbsp;225NN&nbsp;Winter&rsquo;27</a></div>
 <div class="menu-category">Books</div>
 <div class="menu-item"><a href="https://fbullo.github.io/books.html">(All&nbsp;books&nbsp;and&nbsp;notes)</a></div>
-<div class="menu-item"><a href="https://fbullo.github.io/ctds">Contraction&nbsp;Theory&nbsp;<br /> for&nbsp;Dynamical&nbsp;Systems.</a></div>
-<div class="menu-item"><a href="https://fbullo.github.io/lns">Lectures&nbsp;on&nbsp;<br /> Network&nbsp;Systems.</a></div>
+<div class="menu-item"><a href="https://fbullo.github.io/ctds">Contraction&nbsp;Theory<br /> for&nbsp;Dynamical&nbsp;Systems.</a></div>
+<div class="menu-item"><a href="https://fbullo.github.io/lns">Lectures&nbsp;on<br /> Network&nbsp;Systems.</a></div>
 <div class="menu-item"><a href="https://fbullo.github.io/dcrn">Distributed&nbsp;Control<br /> of&nbsp;Robotic&nbsp;Networks.</a></div>
 <div class="menu-item"><a href="https://fbullo.github.io/gcms">Geometric&nbsp;Control&nbsp;of<br /> Mechanical&nbsp;Systems.</a></div>
 <div class="menu-category">Course Notes</div>
 <div class="menu-item"><a href="https://fbullo.github.io/lds">Lectures&nbsp;on&nbsp;Dynamical&nbsp;Systems.</a></div>
 <div class="menu-item"><a href="https://fbullo.github.io/lrpk">Lectures&nbsp;on&nbsp;Robotic<br /> Planning&nbsp;&amp;&nbsp;Kinematics.</a></div>
 <div class="menu-item"><a href="https://fbullo.github.io/lnd">Lectures&nbsp;on&nbsp;Neural&nbsp;Dynamics.</a></div>
+</details>
 </nav>
+<script>
+  /* Phones: the menu starts closed. Without JavaScript it stays open. */
+  (function () {
+    var d = document.querySelector('details.menu');
+    var mq = window.matchMedia('(max-width: 52rem)');
+    function sync() { d.open = !mq.matches; }
+    sync();
+    if (mq.addEventListener) mq.addEventListener('change', sync);
+  })();
+</script>
 <main id="layout-content">
 <div id="toptitle">
-<h1>Professor Francesco Bullo - Biography<br /></h1>
+<h1>Professor Francesco&nbsp;Bullo&nbsp;- Contact Information<br /></h1>
 </div>
 <h2>Contact Information</h2>
 <p>Office: Engineering Bldg II, Room 2325<br />

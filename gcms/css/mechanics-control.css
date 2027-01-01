@@ -1,222 +1,39 @@
-<!--
+/* Pages of the book "Geometric Control of Mechanical Systems", written by hand.
+   Their look is the theme that all sites share; the colour is the one of the cover. */
+@import url("../../fbtheme.css");
 
-BODY {
-	margin-left: 2em;
-	margin-right: 2em;
-	color: black;
-	font-family: arial, verdana, helvetica, sans-serif;
-	text-align: left;
-	background: white;
-	/* background-image: url(/smcs/pix/background.jpg);  the image no longer exists, 2026-10-15 */
-	/* background-repeat: repeat-y; */
-	/* background-attachment: fixed; */
-	/* background-position: 2em 256px; */
-	/* background-position: center top; */
+:root { --accent: #765700; }
+
+/* Pages without <main>: the body is the column. */
+body:not(:has(main)) { box-sizing: border-box; max-width: calc(var(--measure) + 5.5rem); margin: 0 auto; padding: 2.5rem 2.75rem 3rem; overflow-wrap: break-word; }
+body:not(:has(main)) > :is(h1, h2):first-child {
+  position: relative;
+  margin: 0 0 1.5rem;
+  padding: 0 0 0.9rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--serif);
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
 }
+body:not(:has(main)) > :is(h1, h2):first-child::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 4.5rem; height: 3px; background: var(--accent); }
 
-H1 {
-	color: #335588;
-	background: transparent;
-	text-decoration: none;
-	font-weight: bold;
-	font-size: 160%;
-	/* line-height: 160%; */
+p { margin: 0.9rem 0; }
+a:not([href]) { color: inherit; text-decoration: none; }   /* <a name="..."> around headings */
+img[height="100"] { width: auto; height: 100px; border-radius: 6px; }
+pre { margin: 0.75rem 0 1rem; padding: 0.9rem 1.15rem; background: var(--bg-soft); border: 1px solid var(--rule); border-radius: 8px; }
+div.codeblock pre { margin: 0; padding: 0; background: none; border: 0; }
+td { vertical-align: top; }
+table[border="1"] { border-collapse: collapse; margin: 1rem 0 1.75rem; border: 1px solid var(--rule); }
+table[border="1"] td { padding: 0.4rem 0.8rem; border: 1px solid var(--rule); }
+input, textarea { max-width: 100%; font: inherit; }
+
+@media (max-width: 52rem) {
+  body:not(:has(main)) { padding: 1.5rem 1rem 2rem; }
+  body:not(:has(main)) > :is(h1, h2):first-child { font-size: 1.7rem; }
 }
-
-H2 {
-	color: #224466;
-	background: transparent;
-	font-size: 130%;
-	/* line-height: 145%; */
+@media (max-width: 36rem) {
+  table[border="1"] { width: 100%; font-size: 0.9rem; }
+  table[border="1"] td { padding: 0.35rem 0.4rem; overflow-wrap: anywhere; }
 }
-
-H3 {
-	font-size: 110%;
-	line-height: 135%;
-}
-
-H4 {
-	font-size: 100%;
-	line-height: 120%;
-}
-
-P {
-	text-align: left;
-/* 	line-height: 115%; */
-/*	padding-top: 0em;
-	padding-bottom: 0em; */
-}
-
-/* P:first-letter { font-size: 200%; float: left } */
-
-.footer {
-	color: black;
-	background: transparent;
-	font-size: 72%;
-	padding-top: 3ex;
-}
-
-ADDRESS {
-	color: white;
-	background: gray;
-}
-
-ADDRESS A {
-	color: yellow;
-	background: transparent;
-}
-
-P.warning {
-	color: red;
-	background: transparent;
-	font-style: italic;
-}
-
-.note {
-	color: red;
-	background: transparent;
-	font-weight: normal;
-}
-
-P.smallnote {
-	color: red;
-	background: transparent;
-	font-size: small;
-}
-
-P.titlequote {
-	font-style: italic;
-	color: green;
-	background: transparent;
-}
-
-HR {
-	padding-top: 0em;
-	padding-bottom: 0em;
-}
-
-PRE {
-	font-family: monospace;
-	font-size: 1em;
-}
-
-.center {
-	text-align: center;
-}
-
-.title {
-	text-align: center;
-	background: transparent;
-	color: blue;
-	font-size: 130%;
-	/* line-height: 180%; */
-}
-
-.directory {
-	text-align: right;
-	color: blue;
-	background: transparent;
-	font-size: 80%;
-}
-
-.toc {
-	text-align: right;
-	color: green;
-	background: transparent;
-	font-size: 80%;
-}
-
-.name {
-	color: maroon;
-	background: transparent;
-}
-
-UL LI {
-	list-style: disc;
-}
-
-DT, DL {
-	line-height: 115%;
-}
-
-TABLE {
-	font-family: arial, verdana, helvetica, sans-serif;
-	/* background: transparent; */
-}	
-
-THEAD TR TH {
-	color: black;
-	background: #EEEEEE;
-}
-
-TR TH {
-	background: #EEEEEE;
-}
-
-
-
-TR.head {
-	color: black;
-	background: #EEEEEE;
-}
-
-TR.subhead {
-	color: black;
-	background: #EEEEEE;
-}
-
-TR.divider {
-	color: #EEEEEF;		/* dividers have no text */
-	background: #EEEEEE;
-}
-
-TABLE.info_bar TR TD {
- font-family: arial, helvetica, swiss, sans-serif;
- font-size: 100%;
-}
-
-TABLE.info_bar TR TH {
- font-weight: bold;
- text-align: left;
- background-color: #EEEEEE;
- color: black;
-}
-
-TABLE.navbar {
- background: #DDDDDD;
-}
-
-TABLE.navbar TR TD {
- font-weight: normal;
- text-align: center;
- background: #EEEEEE;
- font-color: black;
- font-size: 86%;
-}
-
-TABLE.sitemap TR TH {
- background: #EEEEEE;
-}
-
-.footnote {
-  padding-top: 3em;
-  font-size: 80%;
-  color: #888888;
-}
-
-DL DT {
- font-weight: bold;
- color: #003366;
-}
-
-DL.address DT, DD {
- line-height: 110%;
-}
-
-FORM SELECT {
- font-family: arial, helvetica, swiss, sans-serif;
- font-size: 100%;
-}
-
--->
-

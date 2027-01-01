@@ -7,6 +7,43 @@ Publications of year 2023</title>
 <link rel='stylesheet' href='/css/mysite-small.css' type='text/css'>
 </head>
 <body> <a class='skip-link' href='#main'>Skip to main content</a>
+<div class="layout">
+<nav id="layout-menu" aria-label="Site menu">
+<details class="menu" open>
+<summary>Menu</summary>
+<div class="menu-category">Francesco Bullo</div>
+<div class="menu-item"><a href="https://fbullo.github.io/index.html">Home</a></div>
+<div class="menu-item"><a href="https://fbullo.github.io/contact.html">Contact&nbsp;Info</a></div>
+<div class="menu-item"><a href="https://fbullo.github.io/bio.html">Biography</a></div>
+<div class="menu-category">Research</div>
+<div class="menu-item"><a href="https://fbullo.github.io/group.html">Research&nbsp;Group</a></div>
+<div class="menu-item"><a href="https://fbullo.github.io/papers/index.html" class="current" aria-current="page">Publications</a></div>
+<div class="menu-item"><a href="https://fbullo.github.io/talks.html">Talks</a></div>
+<div class="menu-item"><a href="https://fbullo.github.io/msg-prospective.html">For&nbsp;Prospective<br /> Students</a></div>
+<div class="menu-category">Teaching</div>
+<div class="menu-item"><a href="https://motion.me.ucsb.edu/ME225NN-Winter2027">ME&nbsp;225NN&nbsp;Winter&rsquo;27</a></div>
+<div class="menu-category">Books</div>
+<div class="menu-item"><a href="https://fbullo.github.io/books.html">(All&nbsp;books&nbsp;and&nbsp;notes)</a></div>
+<div class="menu-item"><a href="https://fbullo.github.io/ctds">Contraction&nbsp;Theory<br /> for&nbsp;Dynamical&nbsp;Systems.</a></div>
+<div class="menu-item"><a href="https://fbullo.github.io/lns">Lectures&nbsp;on<br /> Network&nbsp;Systems.</a></div>
+<div class="menu-item"><a href="https://fbullo.github.io/dcrn">Distributed&nbsp;Control<br /> of&nbsp;Robotic&nbsp;Networks.</a></div>
+<div class="menu-item"><a href="https://fbullo.github.io/gcms">Geometric&nbsp;Control&nbsp;of<br /> Mechanical&nbsp;Systems.</a></div>
+<div class="menu-category">Course Notes</div>
+<div class="menu-item"><a href="https://fbullo.github.io/lds">Lectures&nbsp;on&nbsp;Dynamical&nbsp;Systems.</a></div>
+<div class="menu-item"><a href="https://fbullo.github.io/lrpk">Lectures&nbsp;on&nbsp;Robotic<br /> Planning&nbsp;&amp;&nbsp;Kinematics.</a></div>
+<div class="menu-item"><a href="https://fbullo.github.io/lnd">Lectures&nbsp;on&nbsp;Neural&nbsp;Dynamics.</a></div>
+</details>
+</nav>
+<script>
+  /* Phones: the menu starts closed. Without JavaScript it stays open. */
+  (function () {
+    var d = document.querySelector('details.menu');
+    var mq = window.matchMedia('(max-width: 52rem)');
+    function sync() { d.open = !mq.matches; }
+    sync();
+    if (mq.addEventListener) mq.addEventListener('change', sync);
+  })();
+</script>
 <main id='main'>
 
 
@@ -332,7 +369,7 @@ du copyright.
 </em></p>
  <hr>
 
-Last modified: Fri Dec 25 07:43:01 2026
+Last modified: Fri Jan  1 10:22:58 2027
 
 <br>Author: bullo.
  <hr>
@@ -341,6 +378,7 @@ Last modified: Fri Dec 25 07:43:01 2026
 <a href="http://www-sop.inria.fr/epidaure/personnel/malandain/codes/bibtex2html.html"><em>bibtex2html</em></a>
 </p>
  </main>
+</div>
 </body>
 
 </html>
