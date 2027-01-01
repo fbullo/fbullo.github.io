@@ -21,10 +21,9 @@ fig, ax = plt.subplots(figsize=(3.6, 3.1))
 ax.fill_between(A, np.minimum(1 + A, trace), HI, color="#e6e6e6", linewidth=0)
 ax.fill_between(A, 1, np.minimum(1 + A, trace), color="#ffd9bf", linewidth=0)
 ax.fill_between(A, 0, 1, color="#cfe6ff", linewidth=0)
-ax.fill_between(A, 0, np.maximum(1 - A, 0), color="#8cc8ff", linewidth=0)
 k = A <= trace - 1
 ax.plot(A[k], 1 + A[k], color=GRAY, linewidth=1.2); ax.plot([trace - 1, 4], [trace, trace], color=GRAY, linewidth=1.2)
-ax.plot([0, 4], [1, 1], color=GRAY, linewidth=1.2); ax.plot([0, 1], [1, 0], color=GRAY, linewidth=1.0, linestyle="--")
+ax.plot([0, 4], [1, 1], color=GRAY, linewidth=1.2)
 g, wEE = 1.77*8.54/(1 + wII), 2.56
 ax.plot(g, wEE, "o", color="black", markersize=5)
 print("mouse", g, wEE, "trace bound", trace)
