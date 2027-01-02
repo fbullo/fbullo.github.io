@@ -22,15 +22,19 @@ t_short = np.linspace(0, 5, 100)
 plt.figure(figsize=(3.54, 1.5))
 for omegan, color in zip(omegan_values, colors):
     plt.plot(t_short, t_short * np.exp(-omegan * t_short), label=f'$\\omega_{{\\mathrm{{n}}}} = {omegan}$', color=color)
-plt.xlabel('time $t$'); plt.ylabel(r'$t\,\mathrm{e}^{-\omega_{\mathrm{n}} t}$')
+plt.xlabel('time $t$')
+plt.ylabel(r'$t\,\mathrm{e}^{-\omega_{\mathrm{n}} t}$')
 plt.xlim(0, 5); plt.ylim(0, 5)   # the legend is in the second plot
-plt.savefig("ch05-secondorder-criticallydamped-shorttime.pdf")
+plt.savefig(
+    "ch05-secondorder-criticallydamped-shorttime.pdf")
 
 # Plot for long time domain (0 to 200), with the legend of both plots
 t_long = np.linspace(0, 200, 500)
 plt.figure(figsize=(3.54, 1.5))
 for omegan, color in zip(omegan_values, colors):
     plt.plot(t_long, t_long * np.exp(-omegan * t_long), label=f'$\\omega_{{\\mathrm{{n}}}} = {omegan}$', color=color)
-plt.xlabel('time $t$'); plt.ylabel(r'$t\,\mathrm{e}^{-\omega_{\mathrm{n}} t}$')
+plt.xlabel('time $t$')
+plt.ylabel(r'$t\,\mathrm{e}^{-\omega_{\mathrm{n}} t}$')
 plt.xlim(0, 200); plt.ylim(0, 200); plt.legend(loc='upper right', ncol=2, columnspacing=1, handlelength=1.5)
-plt.savefig("ch05-secondorder-criticallydamped-longtime.pdf")
+plt.savefig(
+    "ch05-secondorder-criticallydamped-longtime.pdf")
